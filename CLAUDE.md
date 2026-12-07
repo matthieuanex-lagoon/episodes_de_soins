@@ -34,6 +34,10 @@ Les deux ne coïncident pas toujours. C'est ce qui justifie un champ distinct, e
 
 Colonne étoile de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Étoile pleine `#d4951a`, creuse `#b7bbc0`. Clic gauche : bascule, et la ligne rejoint ou quitte le bloc de tête immédiatement — le mouvement est le retour d'information, pas de confirmation.
 
+Emplacements arrêtés d'après les captures d'XMED : la colonne étoile s'intercale entre la **gouttière d'indicateur** (le ▶ de la ligne courante) et la première colonne de données ; la case **« Favoris seulement »** se pose à droite du bandeau de regroupement, avant la loupe ; une case **« Favori »** figure dans le panneau de détail du bas, sur la rangée `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`.
+
+Fidélité des maquettes, à conserver : cadre compact avec **bandeau bleu plein** (`#5e8fc3` → `#3f6fa3`, texte blanc) et icônes d'outils à droite, ligne sélectionnée en **bleu foncé `#2d5f93` texte blanc**, zone vide sous les lignes en `#dce9f5`. Vue détaillée avec chrome de fenêtre Windows, bandeau de regroupement, colonnes `Acteur · Libellé · Début · Dernier contact · Notes · ALD · Début ALD · Fin ALD · … · CIM10`, zone vide grise, barre de défilement horizontale, colonne de boutons à droite (`Ajouter · Supprimer · Ok · Appliquer · Imprimer · Aide · Annuler · Clore épisode` + encart des traitements) et panneau de détail du bas. Sur un épisode en ALD, le rouge touche l'acteur, le libellé, les deux dates, la note et le code CIM10.
+
 Tri : **favoris en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne étoile n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
 
 ## Les solutions écartées — ne pas les supprimer

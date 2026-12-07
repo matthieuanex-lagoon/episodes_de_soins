@@ -36,6 +36,12 @@ Les quatre pistes du §5 demandaient toutes l'inverse : une colonne dessinée en
 
 Colonne d'étoiles de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Clic : l'étoile bascule et la ligne rejoint — ou quitte — le bloc de tête immédiatement. Le mouvement est le retour d'information ; aucune confirmation n'est nécessaire.
 
+**Emplacements précis, calés sur les fenêtres actuelles :**
+
+- **Colonne étoile** — entre la gouttière d'indicateur (celle qui porte le ▶ de la ligne courante) et la première colonne de données : `Début` dans le cadre compact, `Acteur` dans la vue détaillée. Elle ne déplace rien d'autre.
+- **Case « Favoris seulement »** — à droite du bandeau de regroupement de la vue détaillée, juste avant la loupe. Aucune ligne d'écran supplémentaire n'est consommée.
+- **Case « Favori »** dans le panneau de détail du bas, sur la rangée des cases `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`. C'est le second point de saisie, cohérent avec la façon dont les autres drapeaux de l'épisode se posent déjà. Elle reflète et modifie la même donnée que l'étoile de la grille.
+
 ### Ce que ce modèle abandonne, et pourquoi c'est acceptable
 
 Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche fait à `À suivre`, et il reste vrai — mais il change de portée :

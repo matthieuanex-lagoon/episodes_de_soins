@@ -110,11 +110,53 @@
   .wf .statut { display: flex; align-items: center; gap: 16px; height: 25px; padding: 0 9px; background: linear-gradient(#fbfbfc,#f0f2f4); border-top: 1px solid #d8dce0; color: #4a5058; }
   .wf .statut b { font-weight: 600; color: #1b1b1b; }
 
+  /* chrome fenêtre Windows */
+  .wf .fen { border: 1px solid #9aa0a6; background: #f0f0f0; }
+  .wf .fen-tt { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 2px 0 8px; background: #f0f0f0; border-bottom: 1px solid #e0e0e0; }
+  .wf .appico { width: 14px; height: 14px; background: #e8502a; border-radius: 2px; flex-shrink: 0; }
+  .wf .fen-btns { margin-left: auto; display: flex; }
+  .wf .fen-btns span { width: 38px; height: 29px; display: flex; align-items: center; justify-content: center; color: #333; font-size: 11px; }
+  .wf .fen-corps { padding: 8px; display: flex; gap: 8px; align-items: flex-start; }
+  .wf .bande-group { display: flex; align-items: center; height: 26px; padding: 0 8px; background: #f0f0f0; border: 1px solid #cfd3d7; border-bottom: none; color: #8a9099; }
+  .wf .bande-group .loupe { margin-left: auto; color: #4a5058; }
+  .wf .vide-grille { background: #e9e9e9; height: 46px; }
+  .wf .hscroll { height: 15px; background: #f0f0f0; border-top: 1px solid #d0d4d8; display: flex; align-items: center; gap: 3px; padding: 0 3px; color: #6b7075; font-size: 8px; }
+  .wf .hscroll i { display: block; height: 9px; background: #cdd1d5; flex: 1; }
+  .wf .btns-d { display: flex; flex-direction: column; gap: 7px; width: 142px; flex-shrink: 0; }
+  .wf .btn { height: 23px; border: 1px solid #adadad; background: linear-gradient(#fdfdfd,#e8e8e8); display: flex; align-items: center; justify-content: center; }
+  .wf .btn.def { border: 2px solid #3c7fb1; }
+  .wf .btn.off { color: #a3a3a3; background: #f4f4f4; }
+  .wf .encart { border: 1px solid #adadad; background: #fff; padding: 12px 8px; text-align: center; color: #333; line-height: 1.6; margin-top: 16px; }
+  .wf .panneau { border-top: 1px solid #dcdcdc; margin-top: 10px; padding: 12px 2px 2px; }
+  .wf .rangee { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+  .wf .grp { border: 1px solid #c8c8c8; padding: 9px 16px; display: flex; gap: 22px; }
+  .wf .radio { display: inline-flex; width: 12px; height: 12px; border-radius: 50%; border: 1px solid #767676; background: #fff; align-items: center; justify-content: center; flex-shrink: 0; }
+  .wf .radio i { display: none; }
+  .wf .radio.on i { display: block; width: 5px; height: 5px; border-radius: 50%; background: #1b1b1b; }
+  .wf .saisie { height: 21px; border: 1px solid #a9a9a9; background: #fff; display: flex; align-items: center; padding: 0 5px; }
+  .wf .zone-notes { border: 1px solid #a9a9a9; background: #fff; height: 56px; padding: 4px 6px; }
+  .wf label.ck { display: inline-flex; align-items: center; gap: 6px; }
+
+  /* cadre compact de la feuille globale */
+  .wf .cadre { border: 1px solid #4878a8; background: #dce9f5; }
+  .wf .cadre-tt2 { background: linear-gradient(#5e8fc3,#3f6fa3); color: #fff; font-weight: 600; padding: 5px 8px; display: flex; align-items: center; }
+  .wf .cadre-tt2 .outils { margin-left: auto; display: flex; gap: 6px; font-size: 11px; }
+  .wf .vide-cadre { height: 72px; }
+  .wf .ind { width: 16px; background: #f0f0f0; border-right: 1px solid #d9dcdf; display: flex; align-items: center; justify-content: center; color: #4a5058; font-size: 8px; flex-shrink: 0; align-self: stretch; padding: 0 !important; }
+  .wf .ghead .ind { background: linear-gradient(#fefefe,#eceef0); }
+  .wf .grow.selbleu { background: #2d5f93; color: #fff; }
+  .wf .grow.selbleu:hover { background: #2d5f93; }
+  .wf .grow.selbleu .ald, .wf .grow.selbleu .note, .wf .grow.selbleu .soft { color: #fff; }
+  .wf .grow.selbleu .etoile { color: #a9c6e4; }
+  .wf .grow.selbleu .etoile.on { color: #ffd34d; }
+
   /* colonnes */
   .wf .k-fav { width: 30px; display: flex; justify-content: center; align-items: center; }
+  .wf .k-act { width: 52px; }
   .wf .k-deb { width: 84px; } .wf .k-lib { width: 250px; } .wf .k-note { width: 170px; }
   .wf .k-dc { width: 96px; } .wf .k-cim { width: 58px; }
   .wf .k-ald, .wf .k-at { width: 40px; justify-content: center; display: flex; align-items: center; }
+  .wf .k-dald { width: 74px; } .wf .k-fald { width: 64px; } .wf .k-pts { width: 24px; }
   .wf .k-ck { width: 28px; justify-content: center; display: flex; align-items: center; }
   .wf .k-nom { width: 230px; } .wf .k-par { width: 110px; } .wf .k-nb { width: 62px; } .wf .k-pub { width: 62px; justify-content: center; display: flex; align-items: center; }
 
@@ -208,16 +250,17 @@
     <figure class="shot is-now">
       <figcaption>Aujourd'hui — tri alphabétique</figcaption>
       <div class="wf">
-        <div class="win" style="min-width:560px">
-          <div class="cadre-tt">Episodes et suivis en cours <span class="outils">▣ ▽ ⊞ ⇅ ▤ ◻</span></div>
-          <div class="ghead"><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
-          <div class="grow"><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
-          <div class="grow sel"><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-deb">14/09/2025</div><div class="k-lib">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
-          <div class="grow"><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+        <div class="cadre" style="min-width:560px">
+          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
+          <div class="ghead"><div class="ind"></div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+          <div class="vide-cadre"></div>
         </div>
       </div>
       <p class="hint">L'AVC ischémique est en troisième position parce qu'il commence par un A. Le vertige positionnel bénin, ouvert ce matin, occupe la même ligne que tout le reste — et passerait en tête d'un tri par date.</p>
@@ -279,19 +322,20 @@
     <figure class="shot">
       <figcaption>Feuille globale — le même dossier, avec les favoris</figcaption>
       <div class="wf">
-        <div class="win" style="min-width:560px">
-          <div class="cadre-tt">Episodes et suivis en cours <span class="outils">▣ ▽ ⊞ ⇅ ▤ ◻</span></div>
-          <div class="ghead"><div class="k-fav">★</div><div class="k-deb">Début</div><div class="k-lib">Episode</div><div class="k-note">Notes</div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
-          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+        <div class="cadre" style="min-width:560px">
+          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
+          <div class="ghead"><div class="ind"></div><div class="k-fav">★</div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+          <div class="vide-cadre" style="height:46px"></div>
         </div>
       </div>
-      <p class="hint">Deux étoiles suffisent à redresser le dossier. Le reste garde son ordre alphabétique, inchangé.</p>
+      <p class="hint">Deux étoiles suffisent à redresser le dossier. Le reste garde son ordre alphabétique, inchangé. La colonne s'intercale entre la gouttière d'indicateur et <em>Début</em>, et coûte 30 px à un cadre qui en a la place.</p>
     </figure>
   </div>
 
@@ -306,26 +350,91 @@
         <span class="aide" style="margin-left:8px">Les favoris restent en tête dans les deux cas.</span>
       </div>
       <div class="wf">
-        <div class="win" style="min-width:700px; border-color:#9aa0a6">
-          <div class="barre-filtre">
-            <div class="champ">Rechercher un épisode</div>
-            <label style="display:flex; align-items:center; gap:6px; color:#1b1b1b; cursor:pointer" id="lbl-filtre"><span class="box" id="box-filtre"></span> Favoris seulement</label>
+        <div class="fen" style="min-width:880px">
+          <div class="fen-tt"><span class="appico"></span><span>Episodes et suivis en cours</span><span class="fen-btns"><span>—</span><span>❐</span><span>✕</span></span></div>
+          <div class="fen-corps">
+            <div style="flex:1; min-width:0">
+              <div class="bande-group">
+                Glisser/déposer ici des entêtes de colonne pour effectuer des regroupements
+                <label class="ck" id="lbl-filtre" style="margin-left:auto; color:#1b1b1b; cursor:pointer"><span class="box" id="box-filtre"></span> Favoris seulement</label>
+                <span class="loupe" style="margin-left:14px">⌕</span>
+              </div>
+              <div style="border:1px solid #cfd3d7; background:#fff">
+                <div class="ghead">
+                  <div class="ind"></div><div class="k-fav">★</div><div class="k-act">Acteur</div>
+                  <div class="k-lib tri">Libellé ▲</div><div class="k-deb tri">Début</div><div class="k-dc tri">Dernier contact ▼</div>
+                  <div class="k-note">Notes</div><div class="k-ald">ALD</div><div class="k-dald">Début ALD</div>
+                  <div class="k-fald">Fin ALD</div><div class="k-pts">…</div><div class="k-cim">CIM10</div>
+                </div>
+                <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, favoris modifiables">
+                  <div class="grow" data-fav="1" data-lib="AVC ischémique" data-deb="2025-09-14" data-age="62" data-notes="AVC lacunaire — surveillance"><div class="ind"></div><div class="k-fav"></div><div class="k-act ald">MAN</div><div class="k-lib ald">AVC ischémique</div><div class="k-deb ald">14/09/2025</div><div class="k-dc ald">07/12/2026</div><div class="k-note note">AVC lacunaire — surveillance</div><div class="k-ald"><span class="box">✓</span></div><div class="k-dald">14/09/2025</div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim ald">I63.9</div></div>
+                  <div class="grow" data-fav="1" data-lib="Thyroïdectomie" data-deb="2026-06-09" data-age="63" data-notes="substitution — TSH / 6 mois"><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div><div class="k-dc">12/10/2026</div><div class="k-note soft">substitution — TSH / 6 mois</div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">E89.0</div></div>
+                  <div class="grow" data-fav="0" data-lib="Anxiété réactionnelle" data-deb="2024-05-27" data-age="61" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-deb">27/05/2024</div><div class="k-dc">27/05/2024</div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">F43.0</div></div>
+                  <div class="grow" data-fav="0" data-lib="Autres prurits" data-deb="2026-02-18" data-age="63" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Autres prurits</div><div class="k-deb">18/02/2026</div><div class="k-dc">18/02/2026</div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">L29.8</div></div>
+                  <div class="grow" data-fav="0" data-lib="Goitre" data-deb="2025-09-14" data-age="62" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Goitre</div><div class="k-deb">14/09/2025</div><div class="k-dc">12/10/2026</div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">E04.9</div></div>
+                  <div class="grow" data-fav="0" data-lib="Non-Classé" data-deb="1999-11-05" data-age="36" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Non-Classé</div><div class="k-deb">05/11/1999</div><div class="k-dc"></div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim"></div></div>
+                  <div class="grow" data-fav="0" data-lib="VPPB (vertige positionnel paroxystique bénin)" data-deb="2026-12-07" data-age="63" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-deb">07/12/2026</div><div class="k-dc">07/12/2026</div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">H81.1</div></div>
+                </div>
+                <div class="vide-grille"></div>
+                <div class="hscroll">◄<i></i>►</div>
+              </div>
+              <div class="statut"></div>
+
+              <div class="panneau">
+                <div class="rangee">
+                  <div class="grp">
+                    <label class="ck"><span class="radio"><i></i></span> CIM10</label>
+                    <label class="ck"><span class="radio"><i></i></span> CISP</label>
+                    <label class="ck"><span class="radio"><i></i></span> AMM</label>
+                    <label class="ck"><span class="radio on"><i></i></span> Tous</label>
+                    <label class="ck"><span class="radio"><i></i></span> DRC</label>
+                  </div>
+                  <span style="color:#6b86a8; font-size:15px">🦉</span>
+                  <div style="margin-left:auto; display:flex; align-items:center; gap:10px">
+                    <label class="ck">ALD <span class="box" id="p-ald"></span></label>
+                    <span>Date début :</span><div class="saisie" style="width:130px"></div>
+                  </div>
+                </div>
+                <div class="rangee">
+                  <span style="width:52px">Libellé :</span>
+                  <div class="saisie" style="flex:1; min-width:220px" id="p-lib">AVC ischémique</div>
+                  <div style="display:flex; align-items:center; gap:10px">
+                    <span>Date fin :</span><div class="saisie" style="width:130px"></div>
+                  </div>
+                </div>
+                <div class="rangee">
+                  <span>Survenu à l'âge de :</span><div class="saisie" style="width:44px; justify-content:flex-end" id="p-age">62</div><span>ans</span>
+                  <span style="margin-left:18px">Date début :</span><div class="saisie" style="width:100px" id="p-deb">14/09/2025</div>
+                  <span style="margin-left:14px">Date fin :</span><div class="saisie" style="width:100px"></div>
+                  <label class="ck" style="margin-left:auto"><span class="box"></span> A suivre</label>
+                </div>
+                <div class="rangee">
+                  <label class="ck"><span class="box"></span> Immunodépression</label>
+                  <label class="ck" style="margin-left:40px"><span class="box"></span> Chirurgical</label>
+                  <label class="ck" style="margin-left:40px"><span class="box"></span> AT</label>
+                  <label class="ck" style="margin-left:24px"><span class="box"></span> MP</label>
+                  <label class="ck" style="margin-left:auto; color:#8a6d1f"><span class="box" id="p-fav">★</span> Favori</label>
+                </div>
+                <div class="rangee">
+                  <span>Notes :</span>
+                  <label class="ck" style="margin-left:auto"><span class="box"></span> Facteur de risque</label>
+                </div>
+                <div class="zone-notes" id="p-notes">AVC lacunaire — surveillance</div>
+              </div>
+            </div>
+
+            <div class="btns-d">
+              <div class="btn def">Ajouter</div>
+              <div class="btn">Supprimer</div>
+              <div class="btn">Ok</div>
+              <div class="btn off">Appliquer</div>
+              <div class="btn" style="margin-top:14px">Imprimer</div>
+              <div class="btn">Aide</div>
+              <div class="btn off">Annuler</div>
+              <div class="btn" style="margin-top:14px">Clore épisode</div>
+              <div class="encart">Liste des ttt<br>prescrits durant<br>la période<br>de l'épisode</div>
+            </div>
           </div>
-          <div class="grouper">Glisser/déposer ici des entêtes de colonne pour effectuer des regroupements</div>
-          <div class="ghead">
-            <div class="k-fav">★</div><div class="k-lib tri">Libellé</div><div class="k-deb tri">Début</div>
-            <div class="k-dc tri">Dernier contact</div><div class="k-note">Notes</div><div class="k-cim">CIM10</div><div class="k-at">À suivre</div>
-          </div>
-          <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, favoris modifiables">
-            <div class="grow" data-fav="1" data-lib="AVC ischémique" data-deb="2025-09-14"><div class="k-fav"></div><div class="k-lib">AVC ischémique</div><div class="k-deb">14/09/2025</div><div class="k-dc">07/12/2026</div><div class="k-note note">AVC lacunaire — surveillance</div><div class="k-cim">I63.9</div><div class="k-at"><span class="box">✓</span></div></div>
-            <div class="grow" data-fav="1" data-lib="Thyroïdectomie" data-deb="2026-06-09"><div class="k-fav"></div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div><div class="k-dc">12/10/2026</div><div class="k-note soft">substitution — TSH / 6 mois</div><div class="k-cim">E89.0</div><div class="k-at"><span class="box">✓</span></div></div>
-            <div class="grow" data-fav="0" data-lib="Anxiété réactionnelle" data-deb="2024-05-27"><div class="k-fav"></div><div class="k-lib">Anxiété réactionnelle</div><div class="k-deb">27/05/2024</div><div class="k-dc">27/05/2024</div><div class="k-note"></div><div class="k-cim">F43.0</div><div class="k-at"><span class="box"></span></div></div>
-            <div class="grow" data-fav="0" data-lib="Autres prurits" data-deb="2026-02-18"><div class="k-fav"></div><div class="k-lib">Autres prurits</div><div class="k-deb">18/02/2026</div><div class="k-dc">18/02/2026</div><div class="k-note"></div><div class="k-cim">L29.8</div><div class="k-at"><span class="box"></span></div></div>
-            <div class="grow" data-fav="0" data-lib="Goitre" data-deb="2025-09-14"><div class="k-fav"></div><div class="k-lib">Goitre</div><div class="k-deb">14/09/2025</div><div class="k-dc">12/10/2026</div><div class="k-note"></div><div class="k-cim">E04.9</div><div class="k-at"><span class="box"></span></div></div>
-            <div class="grow" data-fav="0" data-lib="Non-Classé" data-deb="1999-11-05"><div class="k-fav"></div><div class="k-lib">Non-Classé</div><div class="k-deb">05/11/1999</div><div class="k-dc"></div><div class="k-note"></div><div class="k-cim"></div><div class="k-at"><span class="box"></span></div></div>
-            <div class="grow" data-fav="0" data-lib="VPPB (vertige positionnel paroxystique bénin)" data-deb="2026-12-07"><div class="k-fav"></div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-deb">07/12/2026</div><div class="k-dc">07/12/2026</div><div class="k-note"></div><div class="k-cim">H81.1</div><div class="k-at"><span class="box"></span></div></div>
-          </div>
-          <div class="statut"></div>
         </div>
       </div>
       <p class="hint">Cliquez les étoiles : la ligne rejoint immédiatement le bloc de tête, ou le quitte. Ce mouvement est la meilleure explication de la règle — inutile de l'écrire dans une infobulle. Cochez <em>Favoris seulement</em> pour ne garder que l'essentiel.</p>
@@ -440,11 +549,10 @@
 (function () {
   function init(grille) {
     var fig = grille.closest('figure') || document;
-    var win = grille.parentNode;
-    var statut = win.querySelector('.statut');
+    var statut = fig.querySelector('.statut');
     var chips = Array.prototype.slice.call(fig.querySelectorAll('[data-tri]'));
-    var lblFiltre = win.querySelector('#lbl-filtre');
-    var boxFiltre = win.querySelector('#box-filtre');
+    var lblFiltre = fig.querySelector('#lbl-filtre');
+    var boxFiltre = fig.querySelector('#box-filtre');
     var lignes = Array.prototype.slice.call(grille.children);
     var mode = 'lib';
     var filtre = false;
@@ -482,18 +590,52 @@
       row.dataset.fav = row.dataset.fav === '1' ? '0' : '1';
       rendre(row);
       appliquer();
+      majPanneau();
+    }
+
+    var panneau = {
+      lib: document.getElementById('p-lib'), deb: document.getElementById('p-deb'),
+      age: document.getElementById('p-age'), notes: document.getElementById('p-notes'),
+      ald: document.getElementById('p-ald'), fav: document.getElementById('p-fav')
+    };
+    var courante = null;
+
+    function majPanneau() {
+      if (!courante || !panneau.lib) { return; }
+      panneau.lib.textContent = courante.dataset.lib;
+      panneau.deb.textContent = (courante.querySelector('.k-deb') || {}).textContent || '';
+      panneau.age.textContent = courante.dataset.age || '';
+      panneau.notes.textContent = courante.dataset.notes || '';
+      var caseAld = courante.querySelector('.k-ald .box');
+      panneau.ald.textContent = caseAld && caseAld.textContent.trim() ? '✓' : '';
+      panneau.fav.textContent = courante.dataset.fav === '1' ? '★' : '';
+      panneau.fav.style.color = courante.dataset.fav === '1' ? '#d4951a' : '';
+    }
+    function selectionner(row) {
+      courante = row;
+      lignes.forEach(function (r) {
+        var estSel = r === row;
+        r.classList.toggle('sel', estSel);
+        var ind = r.querySelector('.ind');
+        if (ind) { ind.textContent = estSel ? '▶' : ''; }
+      });
+      majPanneau();
     }
 
     lignes.forEach(function (row) {
       rendre(row);
       var cell = row.querySelector('.k-fav');
       if (cell) {
-        cell.addEventListener('click', function (ev) { ev.stopPropagation(); basculer(row); });
+        cell.addEventListener('click', function (ev) { ev.stopPropagation(); selectionner(row); basculer(row); });
       }
-      row.addEventListener('click', function () {
-        lignes.forEach(function (r) { r.classList.toggle('sel', r === row); });
-      });
+      row.addEventListener('click', function () { selectionner(row); });
     });
+    if (panneau.fav) {
+      panneau.fav.parentNode.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (courante) { basculer(courante); }
+      });
+    }
     chips.forEach(function (c) {
       c.addEventListener('click', function () { mode = c.dataset.tri; appliquer(); });
     });
@@ -502,12 +644,13 @@
     }
 
     appliquer();
+    selectionner(lignes[0]);
 
     return function () {
       filtre = false; mode = 'lib';
       depart.forEach(function (e) { e.row.dataset.fav = e.fav; rendre(e.row); });
-      lignes.forEach(function (r) { r.classList.remove('sel'); });
       appliquer();
+      selectionner(lignes[0]);
     };
   }
 
