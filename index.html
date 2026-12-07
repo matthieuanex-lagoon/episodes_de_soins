@@ -1,4 +1,9 @@
-<title>Importance du suivi</title>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favoris du dossier</title>
 <style>
   :root {
     --paper: #f6f4f0;
@@ -59,7 +64,7 @@
   blockquote { margin: 26px 0; padding: 20px 26px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-family: Georgia, serif; font-size: 21px; line-height: 1.45; max-width: 60ch; }
 
   figure { margin: 0; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 26px; margin-top: 26px; align-items: start; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 26px; margin-top: 26px; align-items: start; }
   .shot { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 20px; overflow-x: auto; }
   .shot.is-now { background: #fbfaf8; }
   .shot figcaption { font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; font-weight: 600; }
@@ -67,13 +72,12 @@
   .shot .verdict-mini b { color: var(--ink); font-weight: 600; }
   .hint { font-size: 14px; color: var(--ink-soft); margin-top: 14px; font-style: italic; max-width: 68ch; }
   .essayez { display: inline-block; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 3px; margin-bottom: 14px; }
-  .retenu { display: inline-block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: #2a6b34; background: #e4f0e6; padding: 3px 9px; border-radius: 3px; margin-left: 8px; }
   .ecarte { display: inline-block; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); background: #ece9e3; padding: 3px 9px; border-radius: 3px; margin-left: 8px; }
 
   table.decisions { border-collapse: collapse; margin-top: 24px; width: 100%; max-width: 980px; font-size: 15px; background: var(--card); }
   table.decisions th, table.decisions td { border-bottom: 1px solid var(--rule); padding: 11px 14px; text-align: left; vertical-align: top; }
   table.decisions th { font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-soft); font-weight: 600; }
-  table.decisions td.lvl { width: 1%; white-space: nowrap; font-weight: 600; }
+  table.decisions td.k { width: 1%; white-space: nowrap; font-weight: 600; }
 
   ul.plain { max-width: 68ch; padding-left: 20px; }
   ul.plain li { margin-bottom: 9px; }
@@ -81,10 +85,12 @@
 
   footer { border-top: 1px solid var(--rule); margin-top: 70px; padding-top: 26px; font-size: 14px; color: var(--ink-soft); max-width: 68ch; }
 
-  /* ---------- WinForms ---------- */
+  /* ---------- WinForms XMED ---------- */
   .wf { font-family: "Segoe UI", Tahoma, Geneva, sans-serif; font-size: 12px; color: #1b1b1b; line-height: normal; }
-  .wf .win { background: #ffffff; border: 1px solid #9aa0a6; }
-  .wf .grouper { display: flex; align-items: center; height: 27px; background: linear-gradient(#fbfbfc,#f0f2f4); border-bottom: 1px solid #d8dce0; padding: 0 8px; color: #7a8087; }
+  .wf .win { background: #ffffff; border: 1px solid #7ba7d7; }
+  .wf .cadre-tt { display: flex; align-items: center; background: linear-gradient(#cfe0f2,#bcd4ec); color: #15314f; padding: 4px 8px; font-weight: 600; border-bottom: 1px solid #7ba7d7; }
+  .wf .cadre-tt .outils { margin-left: auto; display: flex; gap: 7px; color: #4a6b91; font-size: 11px; }
+  .wf .grouper { display: flex; align-items: center; height: 26px; background: linear-gradient(#fbfbfc,#f0f2f4); border-bottom: 1px solid #d8dce0; padding: 0 8px; color: #7a8087; }
   .wf .ghead { display: flex; height: 25px; align-items: center; background: linear-gradient(#fefefe,#eceef0); border-bottom: 1px solid #c3c7cb; color: #2a2f35; }
   .wf .ghead > div { padding: 0 6px; border-right: 1px solid #dfe3e6; overflow: hidden; white-space: nowrap; display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .wf .ghead > div:last-child { border-right: none; }
@@ -93,89 +99,72 @@
   .wf .grow { display: flex; height: 24px; align-items: center; border-bottom: 1px solid #eef0f2; cursor: pointer; }
   .wf .grow:hover { background: #f2f7fd; }
   .wf .grow > div { padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; flex-shrink: 0; }
-  .wf .grow.sel { background: #d6e4f5; border-top: 1px solid #a8c6e8; border-bottom: 1px solid #a8c6e8; }
-  .wf .grow.sel:hover { background: #d6e4f5; }
+  .wf .grow.sel { background: #b8d0ea; }
+  .wf .grow.sel:hover { background: #b8d0ea; }
   .wf .ald { color: #c00000; }
+  .wf .note { color: #c00000; }
   .wf .soft { color: #6b7075; }
   .wf .box { display: inline-flex; width: 13px; height: 13px; border: 1px solid #767676; background: #fff; flex-shrink: 0; align-items: center; justify-content: center; font-size: 10px; line-height: 1; }
+  .wf .champ { height: 22px; border: 1px solid #7f9db9; background: #fff; display: flex; align-items: center; padding: 0 6px; color: #9aa0a6; flex: 1; }
+  .wf .barre-filtre { display: flex; align-items: center; gap: 12px; padding: 7px 8px; background: #f3f4f6; border-bottom: 1px solid #d8dce0; }
   .wf .statut { display: flex; align-items: center; gap: 16px; height: 25px; padding: 0 9px; background: linear-gradient(#fbfbfc,#f0f2f4); border-top: 1px solid #d8dce0; color: #4a5058; }
   .wf .statut b { font-weight: 600; color: #1b1b1b; }
 
   /* colonnes */
-  .wf .k-i { width: 32px; display: flex; justify-content: center; align-items: center; background: #f0f0f0; border-right: 1px solid #d9dcdf; padding: 0 !important; align-self: stretch; }
-  .wf .ghead .k-i { background: linear-gradient(#fefefe,#eceef0); }
-  .wf .k-lib { width: 250px; } .wf .k-deb { width: 82px; } .wf .k-dc { width: 100px; }
-  .wf .k-note { width: 150px; } .wf .k-cim { width: 58px; }
-  .wf .k-ald { width: 40px; justify-content: center; display: flex; align-items: center; }
-  .wf .k-suiv { width: 60px; justify-content: center; display: flex; align-items: center; }
+  .wf .k-fav { width: 30px; display: flex; justify-content: center; align-items: center; }
+  .wf .k-deb { width: 84px; } .wf .k-lib { width: 250px; } .wf .k-note { width: 170px; }
+  .wf .k-dc { width: 96px; } .wf .k-cim { width: 58px; }
+  .wf .k-ald, .wf .k-at { width: 40px; justify-content: center; display: flex; align-items: center; }
+  .wf .k-ck { width: 28px; justify-content: center; display: flex; align-items: center; }
+  .wf .k-nom { width: 230px; } .wf .k-par { width: 110px; } .wf .k-nb { width: 62px; } .wf .k-pub { width: 62px; justify-content: center; display: flex; align-items: center; }
 
-  /* piste 1 — barre verticale segmentée */
-  .barre { width: 5px; align-self: stretch; display: flex; flex-direction: column; gap: 1px; }
-  .barre span { flex: 1; background: transparent; }
-  .barre.n3 span { background: #d33a2c; }
-  .barre.n2 span:nth-child(-n+2) { background: #db7500; }
-  .barre.n1 span:nth-child(3) { background: #2e8b45; }
+  /* étoile */
+  .etoile { font-size: 14px; line-height: 1; color: #b7bbc0; user-select: none; }
+  .etoile.on { color: #d4951a; }
+  .wf .k-fav { cursor: pointer; }
+  .wf .k-fav:hover .etoile { color: #e0a533; }
+  .wf .k-fav:hover .etoile.on { color: #b87c10; }
 
-  /* piste 2 — trois petits carrés */
-  .imp { display: inline-flex; gap: 2px; align-items: center; flex-shrink: 0; }
+  /* pistes écartées — carrés et feu, pour mémoire */
+  .imp { display: inline-flex; gap: 2px; align-items: center; }
   .imp i { width: 7px; height: 7px; display: block; background: #dcdcdc; }
   .imp.n3 i { background: #d33a2c; }
   .imp.n2 i:nth-child(-n+2) { background: #db7500; }
   .imp.n1 i:nth-child(1) { background: #2e8b45; }
-  .imp.tete i { width: 5px; height: 5px; background: #9a9a9a; }
-  .imp.pr i { background: #e2e2e2; }
-  .imp.pr.n3 i { background: #2b2b2b; }
-  .imp.pr.n2 i:nth-child(-n+2) { background: #7d7d7d; }
-  .imp.pr.n1 i:nth-child(1) { background: #b6b6b6; }
-  .imp.apercu i { opacity: .42; }
-
-  /* piste 3 — feu tricolore */
   .feu { display: inline-flex; gap: 4px; align-items: center; }
   .feu b { width: 9px; height: 9px; border-radius: 50%; display: block; font-size: 0; }
   .feu .v { background: #d3e6d8; } .feu .o { background: #f5e0c6; } .feu .r { background: #f2d2ce; }
   .feu .v.on { background: #2e8b45; } .feu .o.on { background: #db7500; } .feu .r.on { background: #d33a2c; }
-
-  /* piste 4 — rang */
-  .wf .k-rang { width: 54px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: #4a5058; }
+  .barre { width: 5px; align-self: stretch; display: flex; flex-direction: column; gap: 1px; }
+  .barre span { flex: 1; background: transparent; }
+  .barre.n3 span { background: #d33a2c; }
+  .wf .k-i { width: 32px; display: flex; justify-content: center; align-items: center; background: #f0f0f0; border-right: 1px solid #d9dcdf; padding: 0 !important; align-self: stretch; }
+  .wf .k-rang { width: 50px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; color: #4a5058; }
   .fleches { display: inline-flex; flex-direction: column; gap: 1px; }
   .fleches u { width: 13px; height: 9px; border: 1px solid #b6bcc2; background: linear-gradient(#fdfdfd,#eceef0); font-size: 7px; line-height: 7px; text-align: center; text-decoration: none; color: #4a5058; }
 
   /* interactivité */
   .grille { outline: none; }
-  .wf .grille .k-i { cursor: pointer; }
-  .wf .k-i.survol { background: #e2ebf7; box-shadow: inset 0 0 0 1px #7ba7d7; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
   .chips .lab { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
   .chip { font-size: 13px; height: 24px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; cursor: pointer; user-select: none; color: var(--ink-soft); font-family: inherit; }
   .chip:hover { border-color: #c9a99f; color: var(--accent); }
   .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: #ddc9c2; color: var(--accent); font-weight: 600; }
   .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .mini { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; font-weight: 600; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 3px; background: #fff; color: var(--ink-soft); cursor: pointer; font-family: inherit; }
-  .mini:hover { border-color: #c9a99f; color: var(--accent); }
-  .mini[hidden] { display: none; }
   .aide { font-size: 13px; color: var(--ink-soft); }
-  .legende-niv { display: flex; flex-wrap: wrap; gap: 22px; margin: 20px 0 4px; font-size: 14px; color: var(--ink-soft); align-items: center; }
-  .legende-niv span { display: inline-flex; align-items: center; gap: 9px; }
-
-  .seg { display: inline-flex; border: 1px solid #a9a9a9; background: #fff; font-family: "Segoe UI", sans-serif; font-size: 12px; }
-  .seg > b { display: flex; align-items: center; gap: 7px; padding: 5px 12px; border-right: 1px solid #d5d5d5; font-weight: 400; }
-  .seg > b:last-child { border-right: none; }
-  .seg > b.on { background: #efefef; font-weight: 600; box-shadow: inset 0 -2px 0 #d33a2c; }
-  .seg .imp i { background: #dcdcdc; }
-  .seg .imp.n3 i { background: #d33a2c; }
-  .seg .imp.n2 i:nth-child(-n+2) { background: #db7500; }
-  .seg .imp.n1 i:nth-child(1) { background: #2e8b45; }
 </style>
+</head>
+<body>
 
 <header class="top">
   <div class="top-in">
     <div class="top-title">XMED — Module <em>Épisodes de soins</em></div>
     <nav class="top-nav">
       <a href="#probleme">Le problème</a>
-      <a href="#pistes">Les pistes</a>
-      <a href="#retenu">La proposition</a>
-      <a href="#saisie">La saisie</a>
-      <a href="#tri">Le tri</a>
+      <a href="#precedent">Le précédent</a>
+      <a href="#proposition">La proposition</a>
+      <a href="#tri">Tri et filtre</a>
+      <a href="#ecartees">Pistes écartées</a>
       <a href="#reste">À trancher</a>
       <a href="#" class="reinit" id="reinit">Réinitialiser la démo</a>
     </nav>
@@ -185,26 +174,26 @@
 <main>
 
 <div class="hero">
-  <h1>Voir d'emblée ce qui doit être priorisé</h1>
-  <p class="lede">Proposition d'ergonomie pour le cadre des épisodes. Ce document ne traite ni du modèle de données ni de la reprise de l'existant : il présente les représentations étudiées, ce que chacune donne à l'écran, et celle que je retiens.</p>
+  <h1>Les favoris en tête du dossier</h1>
+  <p class="lede">Proposition d'ergonomie pour le cadre des épisodes. Une étoile par ligne, les favoris toujours en haut, une case « Favoris seulement ». Tout cela existe déjà dans XMED, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.</p>
   <div class="phases">
     <div class="ph">
       <div class="ph-t">Le constat</div>
-      <div class="ph-c">Onze épisodes au même rang visuel. Un tri qui classe sur une première lettre ou sur une date d'ouverture ne dit rien de médical.</div>
+      <div class="ph-c">Un tri par libellé ou par date ne porte aucune information clinique. Sur ce dossier, un vertige bénin ouvert ce matin passe devant un AVC ischémique.</div>
     </div>
     <div class="ph">
       <div class="ph-t">Le principe</div>
-      <div class="ph-c">Un niveau d'importance du suivi par épisode. <strong>Rien n'est attribué par la machine</strong> : à la création, la colonne est vide et le reste jusqu'à décision du praticien.</div>
+      <div class="ph-c">Favori ou non, rien de plus. <strong>La machine n'attribue rien</strong> : aucune étoile n'est posée sans décision du praticien, et la mise en favori est conservée dans l'historique du dossier.</div>
     </div>
     <div class="ph">
       <div class="ph-t">Ce document</div>
-      <div class="ph-c">Quatre représentations mises côte à côte, la saisie associée, et les points restant à trancher.</div>
+      <div class="ph-c">Les fenêtres calquées sur XMED, le comportement de tri, et les quatre pistes plus lourdes qui ont été étudiées puis écartées.</div>
     </div>
   </div>
   <div class="version">
     <span class="v-lab">Version</span>
-    <span class="v-num">4</span>
-    <span class="v-date">26 août 2026 · synthèse des pistes étudiées</span>
+    <span class="v-num">5</span>
+    <span class="v-date">7 décembre 2026 · simplification en favori binaire</span>
   </div>
 </div>
 
@@ -217,258 +206,212 @@
 
   <div class="shots">
     <figure class="shot is-now">
-      <figcaption>Aujourd'hui</figcaption>
+      <figcaption>Aujourd'hui — tri alphabétique</figcaption>
       <div class="wf">
-        <div class="win" style="min-width:600px">
-          <div class="grouper">Glisser/déposer ici des entêtes de colonne pour effectuer des regroupements</div>
-          <div class="ghead"><div class="k-lib tri">Libellé ▲</div><div class="k-deb tri">Début</div><div class="k-dc tri">Dernier contact</div><div class="k-suiv">À suivre</div></div>
-          <div class="grow sel"><div class="k-lib ald">Artériopathie oblitérante des membres…</div><div class="k-deb ald">12/03/2002</div><div class="k-dc ald">26/08/2026</div><div class="k-suiv"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-lib">Flutter et fibrillation auriculaire</div><div class="k-deb">19/02/2026</div><div class="k-dc">03/07/2026</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib ald">Hypercholestérolémie</div><div class="k-deb ald">12/03/2002</div><div class="k-dc ald">11/06/2023</div><div class="k-suiv"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-lib">Hypothyroïdie</div><div class="k-deb">27/04/2013</div><div class="k-dc">27/04/2013</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">Insuffisance (de la valvule) mitrale…</div><div class="k-deb">16/10/2009</div><div class="k-dc">22/02/2011</div><div class="k-suiv"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">Non-Classé</div><div class="k-deb">09/12/2001</div><div class="k-dc"></div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">Sciatique</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">Surveillance coloscopique</div><div class="k-deb">04/09/2010</div><div class="k-dc">26/08/2026</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">Tabagisme</div><div class="k-deb">08/10/2010</div><div class="k-dc">14/05/2026</div><div class="k-suiv"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-lib">TIPMP Tumeur intracanalaire papillaire…</div><div class="k-deb">07/06/2024</div><div class="k-dc">26/08/2026</div><div class="k-suiv"><span class="box"></span></div></div>
+        <div class="win" style="min-width:560px">
+          <div class="cadre-tt">Episodes et suivis en cours <span class="outils">▣ ▽ ⊞ ⇅ ▤ ◻</span></div>
+          <div class="ghead"><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow sel"><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-deb">14/09/2025</div><div class="k-lib">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
         </div>
       </div>
-      <p class="hint">Sciatique et nodule pulmonaire, ouverts le même jour, occupent deux lignes rigoureusement identiques. L'une se résoudra seule, l'autre est une incertitude à lever.</p>
+      <p class="hint">L'AVC ischémique est en troisième position parce qu'il commence par un A. Le vertige positionnel bénin, ouvert ce matin, occupe la même ligne que tout le reste — et passerait en tête d'un tri par date.</p>
     </figure>
   </div>
 
-  <p class="wide" style="margin-top:26px">Le tri par la case <em>À suivre</em> est le contournement que l'usage a déjà produit. Il montre exactement ce qui manque : un drapeau binaire crée un bloc de tête sans hiérarchie interne — l'insuffisance mitrale abandonnée depuis 2011 s'y retrouve devant le nodule pulmonaire ouvert ce matin — et le bloc grossit jusqu'à ne plus rien dire.</p>
+  <p class="wide" style="margin-top:26px">La case <em>À suivre</em> a déjà servi de contournement. Elle ne suffit pas, pour une raison qui n'est pas son caractère binaire : elle répond à une autre question. <em>À suivre</em> est une <strong>affirmation clinique sur l'épisode</strong> — cette pathologie appelle une surveillance. Ce que le praticien cherche en ouvrant le dossier est autre chose : <strong>une décision de navigation</strong> — celui-là, je veux le voir en premier. Les deux ne coïncident pas toujours, et c'est pour cela qu'un champ distinct se justifie.</p>
 </section>
 
-<section id="pistes">
+<section id="precedent">
   <div class="sec-num">02</div>
-  <h2>Quatre représentations étudiées</h2>
-  <p class="wide">Les quatre reposent sur la même échelle à trois niveaux — haute, moyenne, basse — et sur le même principe : <strong>trois marques pour ce qui compte le plus, deux pour un suivi programmé, une pour une simple veille</strong>. Elles diffèrent par la forme, la place dans la ligne, et par ce qu'elles coûtent au regard.</p>
+  <h2>Le geste existe déjà dans XMED</h2>
+  <p class="wide">C'est l'argument central de cette proposition, et il vaut plus que toutes les finesses des pistes écartées : <strong>il n'y a rien de nouveau à concevoir</strong>. La fenêtre de sélection des modèles d'examens utilise déjà une étoile par ligne, remonte les favoris en tête de liste, et offre une case <em>Favoris seulement</em>. Le comportement proposé ici est <strong>exactement celui-là</strong>, appliqué aux épisodes.</p>
 
   <div class="shots">
-
     <figure class="shot">
-      <figcaption>Piste 1 — barre verticale segmentée<span class="ecarte">écartée</span></figcaption>
+      <figcaption>XMED aujourd'hui — sélection d'un modèle d'examens</figcaption>
       <div class="wf">
-        <div class="win" style="min-width:470px">
-          <div class="ghead"><div class="k-i"></div><div class="k-lib">Libellé</div><div class="k-deb">Début</div><div class="k-dc">Dernier contact</div></div>
-          <div class="grow"><div class="k-i"><span class="barre n3"><span></span><span></span><span></span></span></div><div class="k-lib ald">Artériopathie oblitérante des membres…</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"><span class="barre n3"><span></span><span></span><span></span></span></div><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"><span class="barre n2"><span></span><span></span><span></span></span></div><div class="k-lib ald">Hypercholestérolémie</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">11/06/2023</div></div>
-          <div class="grow"><div class="k-i"><span class="barre n1"><span></span><span></span><span></span></span></div><div class="k-lib">Sciatique</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"></div><div class="k-lib">Non-Classé</div><div class="k-deb">09/12/2001</div><div class="k-dc"></div></div>
+        <div class="win" style="min-width:560px; border-color:#9aa0a6">
+          <div class="barre-filtre">
+            <div class="champ">Rechercher par nom ou par examen</div>
+            <label style="display:flex; align-items:center; gap:6px; color:#1b1b1b"><span class="box"></span> Favoris seulement</label>
+          </div>
+          <div class="ghead"><div class="k-ck"><span class="box"></span></div><div class="k-fav">▼</div><div class="k-nom">Nom</div><div class="k-par">Créée par</div><div class="k-nb">Exame…</div><div class="k-pub">Publique</div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">000-MRC check</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-Check-up femme (élargi)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-HTA+PSA+Protéinurie</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">Hba1c - M3</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">1</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-annuel Homme &gt; 50 ans + Transa</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Bilan annuel HTA (dt alb/creat)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Check-up femme</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">5</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Iono/Urée/Créat</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">2</div><div class="k-pub"><span class="box"></span></div></div>
         </div>
       </div>
-      <p class="verdict-mini"><b>La forme d'origine.</b> Un filet de 5 px sur toute la hauteur, segmenté en trois. Très discret, mais les segments se touchent : à 24 px de hauteur de ligne, deux segments contre trois se distinguent mal, et un filet plein se lit comme une bordure décorative plutôt que comme une donnée.</p>
+      <p class="verdict-mini"><b>Quatre étoiles pleines en haut, les creuses en dessous.</b> Le tri, la colonne, le filtre : tout est déjà écrit et déjà connu des utilisateurs.</p>
     </figure>
-
-    <figure class="shot">
-      <figcaption>Piste 2 — trois petits carrés<span class="retenu">retenue</span></figcaption>
-      <div class="wf">
-        <div class="win" style="min-width:470px">
-          <div class="ghead"><div class="k-i"><span class="imp tete"><i></i><i></i><i></i></span></div><div class="k-lib">Libellé</div><div class="k-deb">Début</div><div class="k-dc">Dernier contact</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-lib ald">Artériopathie oblitérante des membres…</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-lib ald">Hypercholestérolémie</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">11/06/2023</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n1"><i></i><i></i><i></i></span></div><div class="k-lib">Sciatique</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-i"></div><div class="k-lib">Non-Classé</div><div class="k-deb">09/12/2001</div><div class="k-dc"></div></div>
-        </div>
-      </div>
-      <p class="verdict-mini"><b>La même idée, rendue comptable.</b> Trois carrés de 7 px séparés par 2 px : on compte au lieu de mesurer. Les emplacements non atteints restent gris clair, ce qui rend l'échelle explicite — un carré vert seul ne dit rien, un carré vert suivi de deux vides dit « un sur trois ».</p>
-    </figure>
-
-    <figure class="shot">
-      <figcaption>Piste 3 — feu tricolore à la place d'« À suivre »<span class="ecarte">écartée</span></figcaption>
-      <div class="wf">
-        <div class="win" style="min-width:470px">
-          <div class="ghead"><div class="k-lib">Libellé</div><div class="k-suiv" style="width:70px">Importance</div><div class="k-deb">Début</div><div class="k-dc">Dernier contact</div></div>
-          <div class="grow"><div class="k-lib ald">Artériopathie oblitérante des membres…</div><div class="k-suiv" style="width:70px"><span class="feu"><b class="v"></b><b class="o"></b><b class="r on"></b></span></div><div class="k-deb ald">12/03/2002</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-suiv" style="width:70px"><span class="feu"><b class="v"></b><b class="o"></b><b class="r on"></b></span></div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-lib ald">Hypercholestérolémie</div><div class="k-suiv" style="width:70px"><span class="feu"><b class="v"></b><b class="o on"></b><b class="r"></b></span></div><div class="k-deb ald">12/03/2002</div><div class="k-dc">11/06/2023</div></div>
-          <div class="grow"><div class="k-lib">Sciatique</div><div class="k-suiv" style="width:70px"><span class="feu"><b class="v on"></b><b class="o"></b><b class="r"></b></span></div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-lib">Non-Classé</div><div class="k-suiv" style="width:70px"><span class="feu"><b class="v"></b><b class="o"></b><b class="r"></b></span></div><div class="k-deb">09/12/2001</div><div class="k-dc"></div></div>
-        </div>
-      </div>
-      <p class="verdict-mini"><b>Trois pastilles pâles, celle du niveau se sature au clic.</b> Elle remplace la case <em>À suivre</em>, ce qui supprime la question du recouvrement entre les deux champs — c'est son vrai mérite. Mais elle pose trois marques colorées sur <em>chaque</em> ligne : ce qui distingue une ligne haute d'une basse n'est plus une quantité, c'est la saturation de l'une d'elles. Un écart bien plus faible, au milieu d'une masse chromatique uniforme.</p>
-    </figure>
-
-    <figure class="shot">
-      <figcaption>Piste 4 — rang manuel<span class="ecarte">écartée</span></figcaption>
-      <div class="wf">
-        <div class="win" style="min-width:470px">
-          <div class="ghead"><div class="k-rang tri">Rang</div><div class="k-lib">Libellé</div><div class="k-deb">Début</div><div class="k-dc">Dernier contact</div></div>
-          <div class="grow"><div class="k-rang">1</div><div class="k-lib ald">Artériopathie oblitérante des membres…</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-rang">2</div><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow sel"><div class="k-rang">3 <span class="fleches"><u>▲</u><u>▼</u></span></div><div class="k-lib">TIPMP Tumeur intracanalaire papillaire…</div><div class="k-deb">07/06/2024</div><div class="k-dc">26/08/2026</div></div>
-          <div class="grow"><div class="k-rang">4</div><div class="k-lib ald">Hypercholestérolémie</div><div class="k-deb ald">12/03/2002</div><div class="k-dc">11/06/2023</div></div>
-          <div class="grow"><div class="k-rang">5</div><div class="k-lib">Sciatique</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div></div>
-        </div>
-      </div>
-      <p class="verdict-mini"><b>Un ordre au lieu d'une échelle.</b> Expressif, et seul à départager deux épisodes de même niveau. Mais le coût est celui du dossier et non de l'épisode : la sciatique du jour arrive en rang 11 sur 11, et il faut décider de sa place face à dix autres. Un rang ne signifie rien hors de son dossier, ne s'affiche nulle part ailleurs que dans sa propre position, et deux praticiens qui reclassent s'écrasent l'un l'autre.</p>
-    </figure>
-
   </div>
-</section>
 
-<section id="retenu">
-  <div class="sec-num">03</div>
-  <h2>La proposition</h2>
-  <p class="wide">Les trois carrés, dans une gouttière de 32 px à l'extrême gauche de la ligne, avant <code>Acteur</code>. La cellule est dessinée en propriétaire et <strong>garde son fond gris même quand la ligne est sélectionnée</strong> : le contraste des carrés ne bouge jamais. Elle est en revanche triable au clic, ce qui permet de se passer de toute colonne texte.</p>
-
+  <h3>Ce que la proposition reprend tel quel</h3>
   <table class="decisions">
-    <thead><tr><th>Niveau</th><th>Ce qu'il désigne</th></tr></thead>
+    <thead><tr><th>Élément</th><th>Déjà en place dans XMED</th></tr></thead>
     <tbody>
-      <tr><td class="lvl"><span class="imp n3"><i></i><i></i><i></i></span> &nbsp;Haute</td><td>Contrôle attendu à échéance courte, moins de trois mois. Pathologie instable, en traitement d'attaque — ou <strong>incertitude portant sur un enjeu grave</strong>, non levée. Un nodule pulmonaire sans précision n'est pas un diagnostic grave : c'est un diagnostic absent, et c'est ce qui le met en haut.</td></tr>
-      <tr><td class="lvl"><span class="imp n2"><i></i><i></i><i></i></span> &nbsp;Moyenne</td><td>Chronique stabilisé, contrôle périodique planifié de trois à douze mois. Rien à décider aujourd'hui, mais l'épisode pilote des contrôles récurrents.</td></tr>
-      <tr><td class="lvl"><span class="imp n1"><i></i><i></i><i></i></span> &nbsp;Basse</td><td>Aucune surveillance programmée, mais l'épisode reste pertinent : contexte, antécédent, contre-indication, traçabilité.</td></tr>
-      <tr><td class="lvl">Vide</td><td>Aucun niveau posé. <strong>État par défaut à la création et pour tout l'historique</strong> — la machine n'attribue rien. Rangé en fin de tri, jamais mêlé aux niveaux bas.</td></tr>
+      <tr><td class="k">L'étoile pleine ou creuse</td><td>Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel.</td></tr>
+      <tr><td class="k">Les favoris en tête</td><td>Comportement identique, déjà visible dans la fenêtre des modèles. L'utilisateur n'a rien à apprendre : il l'a déjà vu ailleurs et s'y attend.</td></tr>
+      <tr><td class="k">La case « Favoris seulement »</td><td>Même libellé, même position en haut à droite de la zone de recherche.</td></tr>
+      <tr><td class="k">Le geste</td><td>Un clic gauche sur une cellule, rien d'autre. Conforme au fait que le logiciel n'utilise pas le clic droit.</td></tr>
+      <tr><td class="k">Le développement</td><td>Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation utilisateur à prévoir.</td></tr>
     </tbody>
   </table>
+  <p class="wide" style="margin-top:22px">Les quatre pistes de la section 05 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, et une convention à faire adopter par l'équipe. <strong>Cohérence avec l'existant contre finesse du signal : le premier l'emporte</strong>, parce qu'il s'adopte sans effort et qu'il ne crée pas de dette d'apprentissage.</p>
+</section>
 
-  <h3>Deux règles de rendu qui ne se négocient pas</h3>
-  <ul class="plain">
-    <li><strong>Le compte de carrés porte l'information sans la couleur.</strong> Rouge, orange et vert forment exactement l'axe qu'une deutéranopie ne distingue pas — environ 8 % des hommes — et l'impression du module est en noir et blanc. Le comptage 3 / 2 / 1 est la seule lecture qui survit aux deux.</li>
-    <li><strong>Le libellé reste noir, sauf ALD.</strong> Le rouge du texte appartient déjà à l'ALD. L'importance ne s'exprime jamais par la couleur du libellé, sans quoi les deux signaux se perdent.</li>
-  </ul>
-
-  <h3>L'en-tête de la colonne</h3>
-  <p class="wide">Trente-deux pixels ne tiennent pas le mot « Importance », et une abréviation type <em>Imp.</em> n'apprend rien. L'en-tête affiche les trois carrés en gris : la légende de l'encodage reste présente en permanence et sert de cible de tri. Le nom complet vit dans l'infobulle, le sélecteur de colonnes et l'en-tête d'impression.</p>
+<section id="proposition">
+  <div class="sec-num">03</div>
+  <h2>La proposition</h2>
+  <p class="wide">Une colonne d'étoiles de 30 px en tête de grille. Clic sur l'étoile : elle bascule. Les lignes en favori remontent en tête, et y restent quel que soit le tri choisi sur les autres colonnes.</p>
 
   <div class="shots">
     <figure class="shot">
-      <figcaption>Le dossier complet, trié par importance</figcaption>
+      <figcaption>Feuille globale — le même dossier, avec les favoris</figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:560px">
+          <div class="cadre-tt">Episodes et suivis en cours <span class="outils">▣ ▽ ⊞ ⇅ ▤ ◻</span></div>
+          <div class="ghead"><div class="k-fav">★</div><div class="k-deb">Début</div><div class="k-lib">Episode</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+        </div>
+      </div>
+      <p class="hint">Deux étoiles suffisent à redresser le dossier. Le reste garde son ordre alphabétique, inchangé.</p>
+    </figure>
+  </div>
+
+  <div class="shots">
+    <figure class="shot">
+      <figcaption>Vue détaillée — Episodes et suivis en cours</figcaption>
       <span class="essayez">Essayez</span>
       <div class="chips">
         <span class="lab">Trier par</span>
-        <button type="button" class="chip" data-tri="imp" aria-pressed="true">Importance</button>
-        <button type="button" class="chip" data-tri="lib" aria-pressed="false">Libellé</button>
+        <button type="button" class="chip" data-tri="lib" aria-pressed="true">Libellé</button>
         <button type="button" class="chip" data-tri="deb" aria-pressed="false">Début</button>
-        <button type="button" class="mini" data-action="retrier" hidden>Réappliquer le tri</button>
+        <span class="aide" style="margin-left:8px">Les favoris restent en tête dans les deux cas.</span>
       </div>
-      <p class="aide" style="margin:0 0 12px">Cliquez dans la gouttière — trois zones, une par niveau, le survol montre ce que le clic poserait. Recliquer le niveau actif l'efface. Clavier : <code>1</code> <code>2</code> <code>3</code> <code>0</code> sur la ligne sélectionnée.</p>
       <div class="wf">
-        <div class="win" style="min-width:700px">
+        <div class="win" style="min-width:700px; border-color:#9aa0a6">
+          <div class="barre-filtre">
+            <div class="champ">Rechercher un épisode</div>
+            <label style="display:flex; align-items:center; gap:6px; color:#1b1b1b; cursor:pointer" id="lbl-filtre"><span class="box" id="box-filtre"></span> Favoris seulement</label>
+          </div>
           <div class="grouper">Glisser/déposer ici des entêtes de colonne pour effectuer des regroupements</div>
           <div class="ghead">
-            <div class="k-i tri" title="Importance du suivi"><span class="imp tete"><i></i><i></i><i></i></span></div>
-            <div class="k-lib tri">Libellé</div><div class="k-deb tri">Début</div><div class="k-dc tri">Dernier contact</div>
-            <div class="k-note">Notes</div><div class="k-cim">CIM10</div><div class="k-ald">ALD</div>
+            <div class="k-fav">★</div><div class="k-lib tri">Libellé</div><div class="k-deb tri">Début</div>
+            <div class="k-dc tri">Dernier contact</div><div class="k-note">Notes</div><div class="k-cim">CIM10</div><div class="k-at">À suivre</div>
           </div>
-          <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, importance modifiable">
-            <div class="grow sel" data-imp="1" data-lib="Artériopathie oblitérante des membres inférieurs" data-deb="2002-03-12"><div class="k-i"></div><div class="k-lib ald">Artériopathie oblitérante des membres inférieurs</div><div class="k-deb ald">12/03/2002</div><div class="k-dc ald">26/08/2026</div><div class="k-note ald">revascularisation 2025 —…</div><div class="k-cim ald">I73.9</div><div class="k-ald"><span class="box">✓</span></div></div>
-            <div class="grow" data-imp="1" data-lib="Nodule pulmonaire, sans précision" data-deb="2026-08-26"><div class="k-i"></div><div class="k-lib">Nodule pulmonaire, sans précision</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div><div class="k-note"></div><div class="k-cim"></div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="1" data-lib="TIPMP Tumeur intracanalaire papillaire mucineuse du pancréas" data-deb="2024-06-07"><div class="k-i"></div><div class="k-lib">TIPMP Tumeur intracanalaire papillaire mucineuse…</div><div class="k-deb">07/06/2024</div><div class="k-dc">26/08/2026</div><div class="k-note soft">contrôle écho-endo à faire</div><div class="k-cim"></div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="2" data-lib="Surveillance coloscopique" data-deb="2010-09-04"><div class="k-i"></div><div class="k-lib">Surveillance coloscopique</div><div class="k-deb">04/09/2010</div><div class="k-dc">26/08/2026</div><div class="k-note soft">coloscopie sans anomalie…</div><div class="k-cim">Z12.1</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="2" data-lib="Flutter et fibrillation auriculaire" data-deb="2026-02-19"><div class="k-i"></div><div class="k-lib">Flutter et fibrillation auriculaire</div><div class="k-deb">19/02/2026</div><div class="k-dc">03/07/2026</div><div class="k-note"></div><div class="k-cim">I48</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="2" data-lib="Tabagisme" data-deb="2010-10-08"><div class="k-i"></div><div class="k-lib">Tabagisme</div><div class="k-deb">08/10/2010</div><div class="k-dc">14/05/2026</div><div class="k-note soft">sevré depuis 2022</div><div class="k-cim">Z72.0</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="2" data-lib="Hypercholestérolémie" data-deb="2002-03-12"><div class="k-i"></div><div class="k-lib ald">Hypercholestérolémie</div><div class="k-deb ald">12/03/2002</div><div class="k-dc ald">11/06/2023</div><div class="k-note"></div><div class="k-cim ald">E78.0</div><div class="k-ald"><span class="box">✓</span></div></div>
-            <div class="grow" data-imp="2" data-lib="Hypothyroïdie" data-deb="2013-04-27"><div class="k-i"></div><div class="k-lib">Hypothyroïdie</div><div class="k-deb">27/04/2013</div><div class="k-dc">27/04/2013</div><div class="k-note soft">fruste — anticorps anti-TPO</div><div class="k-cim">E03.9</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="2" data-lib="Insuffisance (de la valvule) mitrale (non rhumatismale)" data-deb="2009-10-16"><div class="k-i"></div><div class="k-lib">Insuffisance (de la valvule) mitrale (non rhumatismale)</div><div class="k-deb">16/10/2009</div><div class="k-dc">22/02/2011</div><div class="k-note"></div><div class="k-cim">I34.0</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="3" data-lib="Sciatique" data-deb="2026-08-26"><div class="k-i"></div><div class="k-lib">Sciatique</div><div class="k-deb">26/08/2026</div><div class="k-dc">26/08/2026</div><div class="k-note"></div><div class="k-cim">M54.3</div><div class="k-ald"><span class="box"></span></div></div>
-            <div class="grow" data-imp="0" data-lib="Non-Classé" data-deb="2001-12-09"><div class="k-i"></div><div class="k-lib">Non-Classé</div><div class="k-deb">09/12/2001</div><div class="k-dc"></div><div class="k-note"></div><div class="k-cim"></div><div class="k-ald"><span class="box"></span></div></div>
+          <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, favoris modifiables">
+            <div class="grow" data-fav="1" data-lib="AVC ischémique" data-deb="2025-09-14"><div class="k-fav"></div><div class="k-lib">AVC ischémique</div><div class="k-deb">14/09/2025</div><div class="k-dc">07/12/2026</div><div class="k-note note">AVC lacunaire — surveillance</div><div class="k-cim">I63.9</div><div class="k-at"><span class="box">✓</span></div></div>
+            <div class="grow" data-fav="1" data-lib="Thyroïdectomie" data-deb="2026-06-09"><div class="k-fav"></div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div><div class="k-dc">12/10/2026</div><div class="k-note soft">substitution — TSH / 6 mois</div><div class="k-cim">E89.0</div><div class="k-at"><span class="box">✓</span></div></div>
+            <div class="grow" data-fav="0" data-lib="Anxiété réactionnelle" data-deb="2024-05-27"><div class="k-fav"></div><div class="k-lib">Anxiété réactionnelle</div><div class="k-deb">27/05/2024</div><div class="k-dc">27/05/2024</div><div class="k-note"></div><div class="k-cim">F43.0</div><div class="k-at"><span class="box"></span></div></div>
+            <div class="grow" data-fav="0" data-lib="Autres prurits" data-deb="2026-02-18"><div class="k-fav"></div><div class="k-lib">Autres prurits</div><div class="k-deb">18/02/2026</div><div class="k-dc">18/02/2026</div><div class="k-note"></div><div class="k-cim">L29.8</div><div class="k-at"><span class="box"></span></div></div>
+            <div class="grow" data-fav="0" data-lib="Goitre" data-deb="2025-09-14"><div class="k-fav"></div><div class="k-lib">Goitre</div><div class="k-deb">14/09/2025</div><div class="k-dc">12/10/2026</div><div class="k-note"></div><div class="k-cim">E04.9</div><div class="k-at"><span class="box"></span></div></div>
+            <div class="grow" data-fav="0" data-lib="Non-Classé" data-deb="1999-11-05"><div class="k-fav"></div><div class="k-lib">Non-Classé</div><div class="k-deb">05/11/1999</div><div class="k-dc"></div><div class="k-note"></div><div class="k-cim"></div><div class="k-at"><span class="box"></span></div></div>
+            <div class="grow" data-fav="0" data-lib="VPPB (vertige positionnel paroxystique bénin)" data-deb="2026-12-07"><div class="k-fav"></div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-deb">07/12/2026</div><div class="k-dc">07/12/2026</div><div class="k-note"></div><div class="k-cim">H81.1</div><div class="k-at"><span class="box"></span></div></div>
           </div>
           <div class="statut"></div>
         </div>
       </div>
-      <div class="legende-niv">
-        <span><span class="imp n3"><i></i><i></i><i></i></span> Haute</span>
-        <span><span class="imp n2"><i></i><i></i><i></i></span> Moyenne</span>
-        <span><span class="imp n1"><i></i><i></i><i></i></span> Basse</span>
-        <span><span class="imp"><i></i><i></i><i></i></span> Vide — colonne réellement vide dans le logiciel</span>
-      </div>
-      <p class="hint">Changez l'ordre : la colonne de gauche continue de dire la vérité. C'est l'intérêt d'un signal porté par la ligne et non par sa position. Et si un changement de niveau défait le tri en cours, la grille ne bouge pas sous le curseur — un bouton <em>Réappliquer le tri</em> apparaît.</p>
+      <p class="hint">Cliquez les étoiles : la ligne rejoint immédiatement le bloc de tête, ou le quitte. Ce mouvement est la meilleure explication de la règle — inutile de l'écrire dans une infobulle. Cochez <em>Favoris seulement</em> pour ne garder que l'essentiel.</p>
     </figure>
   </div>
 
-  <div class="shots">
-    <figure class="shot">
-      <figcaption>Feuille globale — sept lignes visibles sur onze</figcaption>
-      <div class="wf">
-        <div class="win" style="max-width:470px">
-          <div style="background:#cfe0f2;color:#123;padding:5px 8px;font-weight:600;border-bottom:1px solid #7ba7d7">Episodes et suivis en cours</div>
-          <div class="ghead"><div class="k-i"><span class="imp tete"><i></i><i></i><i></i></span></div><div class="k-deb">Début</div><div class="k-lib" style="width:200px">Episode</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-deb ald">12/03/2002</div><div class="k-lib ald" style="width:200px">Artériopathie oblitérante des…</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-deb">26/08/2026</div><div class="k-lib" style="width:200px">Nodule pulmonaire, sans préci…</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-deb">07/06/2024</div><div class="k-lib" style="width:200px">TIPMP Tumeur intracanalaire…</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-deb">04/09/2010</div><div class="k-lib" style="width:200px">Surveillance coloscopique</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-deb">19/02/2026</div><div class="k-lib" style="width:200px">Flutter et fibrillation auriculaire</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-deb">08/10/2010</div><div class="k-lib" style="width:200px">Tabagisme</div></div>
-          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-deb ald">12/03/2002</div><div class="k-lib ald" style="width:200px">Hypercholestérolémie</div></div>
-        </div>
-      </div>
-      <p class="hint">Ce que le cadre coupe par le bas doit être ce qui compte le moins.</p>
-    </figure>
-
-    <figure class="shot">
-      <figcaption>Impression, noir et blanc</figcaption>
-      <div class="wf">
-        <div class="win" style="max-width:340px">
-          <div class="grow" style="cursor:default"><div class="k-i"><span class="imp pr n3"><i></i><i></i><i></i></span></div><div class="k-lib" style="width:250px">Artériopathie oblitérante des…</div></div>
-          <div class="grow" style="cursor:default"><div class="k-i"><span class="imp pr n3"><i></i><i></i><i></i></span></div><div class="k-lib" style="width:250px">Nodule pulmonaire, sans préci…</div></div>
-          <div class="grow" style="cursor:default"><div class="k-i"><span class="imp pr n2"><i></i><i></i><i></i></span></div><div class="k-lib" style="width:250px">Hypothyroïdie</div></div>
-          <div class="grow" style="cursor:default"><div class="k-i"><span class="imp pr n1"><i></i><i></i><i></i></span></div><div class="k-lib" style="width:250px">Sciatique</div></div>
-          <div class="grow" style="cursor:default"><div class="k-i"></div><div class="k-lib" style="width:250px">Non-Classé</div></div>
-        </div>
-      </div>
-      <p class="hint">Les trois teintes deviennent trois gris voisins. Le compte de carrés porte alors seul l'information.</p>
-    </figure>
-  </div>
-</section>
-
-<section id="saisie">
-  <div class="sec-num">04</div>
-  <h2>La saisie</h2>
-  <p class="wide">Rien n'est jamais posé par la machine, ni à la création, ni à l'ouverture d'un dossier, ni par déduction depuis le CIM10, l'ALD ou la case <em>À suivre</em>. Le dossier d'exemple montre d'ailleurs qu'aucune règle n'y parviendrait : le nodule pulmonaire n'a ni code, ni note, ni ALD, et c'est l'un des trois épisodes les plus importants.</p>
-  <p class="wide">Le logiciel n'utilise pas le clic droit : la saisie passe donc par trois gestes seulement.</p>
-
-  <table class="decisions">
-    <thead><tr><th>Geste</th><th>Où, et pour quoi</th></tr></thead>
-    <tbody>
-      <tr><td>Clic dans la gouttière</td><td>Le geste principal, directement dans la grille. Trois zones de 10 px sur toute la hauteur de la ligne, une par niveau ; le survol montre ce que le clic poserait. Recliquer le niveau actif l'efface.</td></tr>
-      <tr><td>Touches <code>1</code> <code>2</code> <code>3</code> <code>0</code></td><td>Sur la ligne sélectionnée — et sur <strong>toutes les lignes sélectionnées</strong>, ce qui remplace le menu contextuel pour traiter un dossier entier. <code>0</code> efface. Annulable par <code>Ctrl+Z</code>, sans confirmation.</td></tr>
-      <tr><td>Panneau de détail</td><td>Contrôle segmenté sous la case <em>À suivre</em>, pour qui préfère le formulaire — et le seul endroit où l'on pourrait noter un motif.</td></tr>
-    </tbody>
-  </table>
-
-  <div class="shots">
-    <figure class="shot">
-      <figcaption>Le contrôle du panneau de détail</figcaption>
-      <div class="wf">
-        <div style="margin-bottom:8px">Importance du suivi :</div>
-        <div class="seg">
-          <b>Aucune</b>
-          <b class="on"><span class="imp n3"><i></i><i></i><i></i></span>Haute</b>
-          <b><span class="imp n2"><i></i><i></i><i></i></span>Moyenne</b>
-          <b><span class="imp n1"><i></i><i></i><i></i></span>Basse</b>
-        </div>
-      </div>
-      <p class="hint">« Aucune » est en première position et n'a rien d'un cas dégradé : c'est l'état de départ de tout épisode, et il doit rester atteignable d'un clic.</p>
-    </figure>
-  </div>
-
-  <h3>Un miroir, pas un garde-fou</h3>
-  <p class="wide">En pied de la vue détaillée, un discret <em>« 10 niveaux posés sur 11 · dont 3 hautes »</em>. Aucune limite, aucun avertissement, aucun blocage — juste le reflet. C'est ce qui empêche la dérive où tout finit en haut et où le tri ne dit plus rien.</p>
+  <h3>Ce que ce modèle abandonne, et pourquoi c'est acceptable</h3>
+  <p class="wide">Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche que j'avais fait à la case <em>À suivre</em>, et il reste vrai. Mais il change de portée, pour trois raisons :</p>
+  <ul class="plain">
+    <li><strong>Le bloc est tenu court par construction.</strong> On met en favori ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate lui-même et l'élague — il n'y a aucune règle à calibrer, aucune dérive à surveiller.</li>
+    <li><strong>Il n'y a plus rien à rattraper.</strong> L'état par défaut — pas de favori — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.</li>
+    <li><strong>Aucune calibration entre praticiens.</strong> Une étoile est une étoile. Trois niveaux auraient demandé une convention commune, donc une formation et une dérive à surveiller.</li>
+  </ul>
 </section>
 
 <section id="tri">
-  <div class="sec-num">05</div>
-  <h2>Le tri</h2>
-  <p class="wide">Par importance décroissante, puis par dernier contact décroissant. Les épisodes sans niveau se rangent en fin de liste, jamais mêlés aux niveaux bas : « pas de surveillance » et « pas encore examiné » sont deux affirmations différentes.</p>
+  <div class="sec-num">04</div>
+  <h2>Tri, filtre, historique</h2>
 
   <table class="decisions">
-    <thead><tr><th>Vue</th><th>Tri par défaut</th></tr></thead>
+    <thead><tr><th>Règle</th><th>Détail</th></tr></thead>
     <tbody>
-      <tr><td>Cadre compact, feuille globale</td><td>Importance. Il est balayé en deux secondes et ne montre que sept lignes sur onze.</td></tr>
-      <tr><td>Vue détaillée</td><td>Dernier tri choisi, mémorisé par praticien, avec l'importance au premier lancement. Vue de gestion : y chercher un épisode par son nom reste légitime.</td></tr>
+      <tr><td class="k">Favoris en tête, toujours</td><td>Clé de tri primaire permanente, et non une colonne de tri parmi d'autres. Quel que soit l'entête cliqué — libellé, début, dernier contact — le bloc des favoris reste en haut, et le tri choisi s'applique à l'intérieur de chaque bloc.</td></tr>
+      <tr><td class="k">Un clic, pas de confirmation</td><td>L'étoile bascule au clic et la ligne rejoint son bloc immédiatement. Le mouvement est le retour d'information ; rien d'autre n'est nécessaire. Annulable par un second clic.</td></tr>
+      <tr><td class="k">« Favoris seulement »</td><td>Même case que dans la fenêtre des modèles d'examens, au même endroit — en haut à droite de la zone de recherche. Surtout utile sur les dossiers chargés.</td></tr>
+      <tr><td class="k">Conservé dans l'historique</td><td>La mise en favori et son retrait sont datés et signés dans l'historique du dossier : on sait qui a épinglé quoi et quand. Le favori lui-même reste attaché à l'épisode, y compris après clôture.</td></tr>
+      <tr><td class="k">Impression</td><td>Une colonne étoile pleine ou vide, lisible sans couleur. Rien à prévoir de particulier : la forme porte déjà l'information en noir et blanc.</td></tr>
     </tbody>
   </table>
 
-  <ul class="plain" style="margin-top:24px">
-    <li><strong>Ne jamais re-trier pendant l'édition.</strong> Poser un niveau ne déplace pas la ligne sous le curseur ; le nouvel ordre s'applique au rafraîchissement, ou sur le bouton qui apparaît. Une ligne qui saute au moment où on la classe rend impraticable le classement en série.</li>
-    <li><strong>Le tri secondaire n'est pas cosmétique.</strong> À l'intérieur d'un niveau, l'ordre par dernier contact fait remonter ce qui est entretenu et descendre ce qui a décroché — l'insuffisance mitrale de ce dossier, vue pour la dernière fois en 2011, se retrouve en bas de son propre niveau.</li>
-  </ul>
+  <p class="wide" style="margin-top:24px">Un point volontairement laissé de côté : dans la fenêtre des modèles d'examens, la colonne étoile porte une flèche de tri et peut donc être inversée. Ici la règle est « toujours en tête », donc l'entête de la colonne n'est pas une cible de tri. Si vous préférez la symétrie exacte avec l'autre fenêtre, c'est une ligne à changer.</p>
+</section>
+
+<section id="ecartees">
+  <div class="sec-num">05</div>
+  <h2>Les solutions étudiées qui ne convenaient pas</h2>
+  <p class="wide">Archive des quatre représentations explorées avant d'en arriver au favori. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : <strong>elles inventaient un vocabulaire visuel que XMED n'a pas</strong>, et demandaient au praticien une calibration que le favori supprime. Elles sont conservées pour mémoire de l'arbitrage, et parce que l'une d'elles pourrait être reprise si le besoin d'une gradation réapparaissait.</p>
+
+  <div class="shots">
+    <figure class="shot">
+      <figcaption>Trois petits carrés<span class="ecarte">écartée</span></figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:400px; border-color:#9aa0a6">
+          <div class="grow"><div class="k-i"><span class="imp n3"><i></i><i></i><i></i></span></div><div class="k-lib">AVC ischémique</div><div class="k-deb">14/09/2025</div></div>
+          <div class="grow"><div class="k-i"><span class="imp n2"><i></i><i></i><i></i></span></div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div></div>
+          <div class="grow"><div class="k-i"><span class="imp n1"><i></i><i></i><i></i></span></div><div class="k-lib">VPPB (vertige positionnel…)</div><div class="k-deb">07/12/2026</div></div>
+        </div>
+      </div>
+      <p class="verdict-mini"><b>La plus aboutie des quatre.</b> Trois carrés rouges, deux orange, un vert, dans une gouttière à gauche : on compte au lieu de mesurer, et le compte survit à l'impression comme au daltonisme. Écartée pour une seule raison — elle demande de choisir un niveau, donc une convention partagée.</p>
+    </figure>
+
+    <figure class="shot">
+      <figcaption>Barre verticale segmentée<span class="ecarte">écartée</span></figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:400px; border-color:#9aa0a6">
+          <div class="grow"><div class="k-i"><span class="barre n3"><span></span><span></span><span></span></span></div><div class="k-lib">AVC ischémique</div><div class="k-deb">14/09/2025</div></div>
+          <div class="grow"><div class="k-i"><span class="barre"><span></span><span></span><span></span></span></div><div class="k-lib">Goitre</div><div class="k-deb">14/09/2025</div></div>
+        </div>
+      </div>
+      <p class="verdict-mini"><b>La forme d'origine.</b> À 24 px de hauteur de ligne, deux segments contre trois se distinguent mal, et un filet plein se lit comme une bordure décorative plutôt que comme une donnée.</p>
+    </figure>
+
+    <figure class="shot">
+      <figcaption>Feu tricolore remplaçant « À suivre »<span class="ecarte">écartée</span></figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:400px; border-color:#9aa0a6">
+          <div class="grow"><div class="k-lib">AVC ischémique</div><div class="k-at" style="width:70px"><span class="feu"><b class="v"></b><b class="o"></b><b class="r on"></b></span></div><div class="k-deb">14/09/2025</div></div>
+          <div class="grow"><div class="k-lib">Goitre</div><div class="k-at" style="width:70px"><span class="feu"><b class="v"></b><b class="o on"></b><b class="r"></b></span></div><div class="k-deb">14/09/2025</div></div>
+          <div class="grow"><div class="k-lib">VPPB (vertige positionnel…)</div><div class="k-at" style="width:70px"><span class="feu"><b class="v on"></b><b class="o"></b><b class="r"></b></span></div><div class="k-deb">07/12/2026</div></div>
+        </div>
+      </div>
+      <p class="verdict-mini"><b>Trois pastilles pâles, celle du niveau se sature au clic.</b> Elle posait trois marques colorées sur chaque ligne : la distinction tenait à une saturation et non à une quantité, écart bien plus faible au milieu d'une masse chromatique uniforme.</p>
+    </figure>
+
+    <figure class="shot">
+      <figcaption>Rang manuel<span class="ecarte">écartée</span></figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:400px; border-color:#9aa0a6">
+          <div class="grow"><div class="k-rang">1</div><div class="k-lib">AVC ischémique</div><div class="k-deb">14/09/2025</div></div>
+          <div class="grow sel"><div class="k-rang">2 <span class="fleches"><u>▲</u><u>▼</u></span></div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div></div>
+          <div class="grow"><div class="k-rang">3</div><div class="k-lib">Goitre</div><div class="k-deb">14/09/2025</div></div>
+        </div>
+      </div>
+      <p class="verdict-mini"><b>Un ordre au lieu d'une échelle.</b> Le coût est celui du dossier et non de l'épisode : chaque nouvel épisode oblige à se situer face à tous les autres. Et deux praticiens qui reclassent s'écrasent l'un l'autre.</p>
+    </figure>
+  </div>
 </section>
 
 <section id="reste">
@@ -478,157 +421,93 @@
   <table class="decisions">
     <thead><tr><th>Sujet</th><th>État</th></tr></thead>
     <tbody>
-      <tr><td>Le rouge du libellé, porté par l'ALD</td><td><strong>Ouvert.</strong> Les deux rouges cohabitent parce qu'ils n'occupent ni la même zone, ni la même forme, ni la même teinte — et ce dossier prouve qu'ils ne sont pas substituables : une ligne rouge et haute, une rouge et moyenne, une noire et haute. Reste l'option de libérer le rouge en le retirant du libellé ALD, qui est un statut administratif là où l'importance est un jugement clinique.</td></tr>
-      <tr><td>Le recouvrement avec « À suivre »</td><td><strong>Ouvert.</strong> Un épisode haut ou moyen est par définition à suivre, et la case est déjà incohérente dans ce dossier : cochée sur l'insuffisance mitrale, pas sur le nodule pulmonaire. Soit on la garde en lecture seule, soit on la retire.</td></tr>
-      <tr><td>Le vieillissement des niveaux</td><td><strong>À étudier.</strong> Un niveau haut sans contact depuis six mois est soit un niveau à baisser, soit un suivi qui a décroché. Si ce signal est ajouté, il devra porter sur la cellule <em>Dernier contact</em> et non sur les carrés — un glyphe, un sens.</td></tr>
-      <tr><td>Nommage des niveaux</td><td><strong>Arrêté</strong> avec Sophie : « Importance », haute / moyenne / basse, aucun chiffre affiché.</td></tr>
+      <tr><td class="k">Favori partagé ou personnel</td><td><strong>Le point principal.</strong> Dans la fenêtre des modèles d'examens, le favori est manifestement propre à l'utilisateur. Pour un dossier patient, je recommande l'inverse : <strong>un favori partagé, attaché au dossier et signé de son auteur</strong>. La liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique que vous posez suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si l'on tient le favori pour un pur confort de navigation.</td></tr>
+      <tr><td class="k">Coexistence avec « À suivre »</td><td><strong>Résolue sur le principe</strong>, à valider : « À suivre » dit que la pathologie appelle une surveillance, le favori dit que le praticien veut la voir en premier. Les deux colonnes cohabitent sans se contredire. À vérifier à l'usage qu'elles ne soient pas remplies au hasard l'une pour l'autre.</td></tr>
+      <tr><td class="k">Entête de la colonne étoile</td><td><strong>Ouvert.</strong> Non triable ici, pour tenir la règle « toujours en tête ». Triable dans la fenêtre des modèles. À décider si la symétrie prime sur la règle.</td></tr>
+      <tr><td class="k">Les trois niveaux plus tard</td><td><strong>En réserve.</strong> Si l'usage montre que le bloc de favoris enfle sur les dossiers très lourds, la piste des trois carrés reste documentée et prête à être reprise.</td></tr>
     </tbody>
   </table>
 </section>
 
 <footer>
-  Proposition d'ergonomie — module Épisodes de soins, XMED. Version 4, 26 août 2026.<br><br>
-  Le dossier d'exemple est dérivé d'un cas réel : libellés, codes CIM10 et niveaux conservés, jours et mois des dates de début décalés, notes libres généralisées.
+  Proposition d'ergonomie — module Épisodes de soins, XMED. Version 5, 7 décembre 2026.<br><br>
+  Le dossier d'exemple est dérivé d'un cas réel : libellés et codes CIM10 conservés, jours et mois des dates de début décalés, notes libres généralisées.
 </footer>
 
 </main>
 
 <script>
 (function () {
-  var CLS = { 1: 'n3', 2: 'n2', 3: 'n1' };
-  var NOM = { 1: 'haute', 2: 'moyenne', 3: 'basse' };
-  var IMP_ZONE = [3, 2, 1];
-
-  function carres(imp, apercu) {
-    return '<span class="imp ' + (CLS[imp] || '') + (apercu ? ' apercu' : '') + '"><i></i><i></i><i></i></span>';
-  }
-  function isoContact(row) {
-    var c = row.querySelector('.k-dc');
-    var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec((c ? c.textContent : '').trim());
-    return m ? m[3] + '-' + m[2] + '-' + m[1] : '0000-00-00';
-  }
-  function rangImp(row) {
-    var n = Number(row.dataset.imp);
-    return n >= 1 && n <= 3 ? n : 9;
-  }
-  function rendre(row) {
-    var imp = Number(row.dataset.imp) || 0;
-    var cell = row.querySelector('.k-i');
-    if (!cell) { return; }
-    cell.innerHTML = imp ? carres(imp, false) : '';
-    cell.title = 'Importance du suivi : ' + (NOM[imp] || 'aucune') + ' — cliquez pour poser un niveau';
-  }
-
   function init(grille) {
     var fig = grille.closest('figure') || document;
     var win = grille.parentNode;
     var statut = win.querySelector('.statut');
     var chips = Array.prototype.slice.call(fig.querySelectorAll('[data-tri]'));
-    var btnRetri = fig.querySelector('[data-action="retrier"]');
+    var lblFiltre = win.querySelector('#lbl-filtre');
+    var boxFiltre = win.querySelector('#box-filtre');
     var lignes = Array.prototype.slice.call(grille.children);
-    var mode = 'imp';
-    var pile = [];
-    var depart = lignes.map(function (r) { return { row: r, imp: r.dataset.imp }; });
+    var mode = 'lib';
+    var filtre = false;
+    var depart = lignes.map(function (r) { return { row: r, fav: r.dataset.fav }; });
 
-    function ordonne(m) {
+    function rendre(row) {
+      var fav = row.dataset.fav === '1';
+      var cell = row.querySelector('.k-fav');
+      if (!cell) { return; }
+      cell.innerHTML = '<span class="etoile' + (fav ? ' on' : '') + '">' + (fav ? '★' : '☆') + '</span>';
+      cell.title = fav ? 'Retirer des favoris' : 'Mettre en favori';
+    }
+    function ordonne() {
       var t = lignes.slice();
-      if (m === 'deb') { t.sort(function (a, b) { return b.dataset.deb.localeCompare(a.dataset.deb); }); }
-      else if (m === 'lib') { t.sort(function (a, b) { return a.dataset.lib.localeCompare(b.dataset.lib, 'fr'); }); }
-      else {
-        t.sort(function (a, b) {
-          var d = rangImp(a) - rangImp(b);
-          return d !== 0 ? d : isoContact(b).localeCompare(isoContact(a));
-        });
-      }
+      t.sort(function (a, b) {
+        var d = Number(b.dataset.fav) - Number(a.dataset.fav);
+        if (d !== 0) { return d; }
+        if (mode === 'deb') { return b.dataset.deb.localeCompare(a.dataset.deb); }
+        return a.dataset.lib.localeCompare(b.dataset.lib, 'fr');
+      });
       return t;
     }
-    function appliquer(m) {
-      mode = m;
-      ordonne(m).forEach(function (r) { grille.appendChild(r); });
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.tri === m ? 'true' : 'false'); });
-      if (btnRetri) { btnRetri.hidden = true; }
+    function appliquer() {
+      ordonne().forEach(function (r) { grille.appendChild(r); });
+      lignes.forEach(function (r) { r.hidden = filtre && r.dataset.fav !== '1'; });
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.tri === mode ? 'true' : 'false'); });
+      if (boxFiltre) { boxFiltre.textContent = filtre ? '✓' : ''; }
+      if (statut) {
+        var n = lignes.filter(function (r) { return r.dataset.fav === '1'; }).length;
+        statut.innerHTML = '<b>' + n + (n > 1 ? ' favoris' : ' favori') + '</b> sur ' + lignes.length + ' épisodes' +
+          (filtre ? ' · filtre « Favoris seulement » actif' : '');
+      }
     }
-    function verifierOrdre() {
-      if (!btnRetri) { return; }
-      var voulu = ordonne(mode);
-      var actuel = Array.prototype.slice.call(grille.children);
-      btnRetri.hidden = !voulu.some(function (r, i) { return r !== actuel[i]; });
-    }
-    function majStatut() {
-      if (!statut) { return; }
-      var p = lignes.filter(function (r) { return rangImp(r) !== 9; }).length;
-      var h = lignes.filter(function (r) { return r.dataset.imp === '1'; }).length;
-      statut.innerHTML = 'Importance : <b>' + p + (p > 1 ? ' niveaux posés' : ' niveau posé') + ' sur ' + lignes.length +
-        '</b>' + (h ? ' · dont ' + h + (h > 1 ? ' hautes' : ' haute') : '');
-    }
-    function poser(row, imp) {
-      pile.push({ row: row, imp: row.dataset.imp });
-      if (pile.length > 60) { pile.shift(); }
-      row.dataset.imp = String(imp);
+    function basculer(row) {
+      row.dataset.fav = row.dataset.fav === '1' ? '0' : '1';
       rendre(row);
-      majStatut();
-      verifierOrdre();
-    }
-    function annuler() {
-      var e = pile.pop();
-      if (!e) { return; }
-      e.row.dataset.imp = e.imp;
-      rendre(e.row);
-      majStatut();
-      verifierOrdre();
-    }
-    function selectionner(row) {
-      lignes.forEach(function (r) { r.classList.toggle('sel', r === row); });
-    }
-    function zoneDe(cell, x) {
-      var r = cell.getBoundingClientRect();
-      return Math.max(0, Math.min(2, Math.floor((x - r.left) / (r.width / 3))));
+      appliquer();
     }
 
     lignes.forEach(function (row) {
-      var cell = row.querySelector('.k-i');
-      row.addEventListener('click', function () { selectionner(row); });
-      if (!cell) { return; }
-      cell.addEventListener('mousemove', function (ev) {
-        var imp = IMP_ZONE[zoneDe(cell, ev.clientX)];
-        cell.classList.add('survol');
-        cell.innerHTML = carres(imp, true);
-        cell.title = 'Cliquer : importance ' + NOM[imp];
-      });
-      cell.addEventListener('mouseleave', function () {
-        cell.classList.remove('survol');
-        rendre(row);
-      });
-      cell.addEventListener('click', function (ev) {
-        var imp = IMP_ZONE[zoneDe(cell, ev.clientX)];
-        selectionner(row);
-        poser(row, String(imp) === row.dataset.imp ? 0 : imp);
-        cell.classList.remove('survol');
-        grille.focus();
+      rendre(row);
+      var cell = row.querySelector('.k-fav');
+      if (cell) {
+        cell.addEventListener('click', function (ev) { ev.stopPropagation(); basculer(row); });
+      }
+      row.addEventListener('click', function () {
+        lignes.forEach(function (r) { r.classList.toggle('sel', r === row); });
       });
     });
-
-    grille.addEventListener('keydown', function (ev) {
-      if (ev.ctrlKey && (ev.key === 'z' || ev.key === 'Z')) { ev.preventDefault(); annuler(); return; }
-      var sel = grille.querySelector('.grow.sel');
-      if (!sel) { return; }
-      if (ev.key === '1' || ev.key === '2' || ev.key === '3') { ev.preventDefault(); poser(sel, Number(ev.key)); }
-      else if (ev.key === '0' || ev.key === 'Delete' || ev.key === 'Backspace') { ev.preventDefault(); poser(sel, 0); }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () { mode = c.dataset.tri; appliquer(); });
     });
+    if (lblFiltre) {
+      lblFiltre.addEventListener('click', function (ev) { ev.preventDefault(); filtre = !filtre; appliquer(); });
+    }
 
-    chips.forEach(function (c) { c.addEventListener('click', function () { appliquer(c.dataset.tri); }); });
-    if (btnRetri) { btnRetri.addEventListener('click', function () { appliquer(mode); }); }
-
-    lignes.forEach(rendre);
-    appliquer('imp');
-    majStatut();
+    appliquer();
 
     return function () {
-      pile = [];
-      depart.forEach(function (e) { e.row.dataset.imp = e.imp; rendre(e.row); });
-      selectionner(depart[0].row);
-      appliquer('imp');
-      majStatut();
+      filtre = false; mode = 'lib';
+      depart.forEach(function (e) { e.row.dataset.fav = e.fav; rendre(e.row); });
+      lignes.forEach(function (r) { r.classList.remove('sel'); });
+      appliquer();
     };
   }
 
@@ -644,3 +523,5 @@
   }
 })();
 </script>
+</body>
+</html>

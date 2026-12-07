@@ -1,0 +1,83 @@
+# Favoris du dossier — proposition d'ergonomie
+
+Module « Episodes et suivis en cours ». Maquette : `index.html` → https://matthieuanex-lagoon.github.io/episodes_de_soins/
+
+> **Objectif : voir d'emblée ce qui doit être priorisé et important.**
+
+Une étoile par ligne, les favoris toujours en tête, une case « Favoris seulement ». **Tout cela existe déjà dans XMED**, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.
+
+## Principes actés
+
+- **Rien n'est attribué par la machine.** Aucune étoile n'est posée sans décision du praticien.
+- **Le logiciel n'utilise pas le clic droit.** Un clic gauche sur la cellule, rien d'autre.
+- **La mise en favori est conservée dans l'historique** du dossier : datée, signée, y compris son retrait.
+
+## 1. Le problème
+
+Le cadre n'est pas mal trié : il est trié sur des critères sans information clinique. Sur le dossier d'exemple, l'AVC ischémique est en troisième position parce qu'il commence par un A, et le vertige positionnel bénin ouvert ce matin passerait en tête d'un tri par date.
+
+La case `À suivre` a déjà servi de contournement, et elle ne suffit pas — pour une raison qui n'est pas son caractère binaire : **elle répond à une autre question**. `À suivre` est une *affirmation clinique sur l'épisode* (cette pathologie appelle une surveillance). Ce que le praticien cherche en ouvrant le dossier est une *décision de navigation* (celui-là, je veux le voir en premier). Les deux ne coïncident pas toujours, d'où un champ distinct.
+
+## 2. Le geste existe déjà dans XMED — l'argument central
+
+La fenêtre de sélection des modèles d'examens utilise **déjà** une étoile par ligne, remonte les favoris en tête, et offre une case *Favoris seulement*. Le comportement proposé est exactement celui-là, appliqué aux épisodes.
+
+| Élément | Déjà en place dans XMED |
+|---------|-------------------------|
+| L'étoile pleine ou creuse | Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel. |
+| Les favoris en tête | Comportement identique, déjà visible ailleurs. L'utilisateur n'a rien à apprendre : il s'y attend. |
+| La case « Favoris seulement » | Même libellé, même position en haut à droite de la zone de recherche. |
+| Le geste | Un clic gauche sur une cellule. Conforme au fait que le logiciel n'utilise pas le clic droit. |
+| Le développement | Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation à prévoir. |
+
+Les quatre pistes du §5 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, une convention à faire adopter. **Cohérence avec l'existant contre finesse du signal : le premier l'emporte**, parce qu'il s'adopte sans effort et ne crée pas de dette d'apprentissage.
+
+## 3. La proposition
+
+Colonne d'étoiles de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Clic : l'étoile bascule et la ligne rejoint — ou quitte — le bloc de tête immédiatement. Le mouvement est le retour d'information ; aucune confirmation n'est nécessaire.
+
+### Ce que ce modèle abandonne, et pourquoi c'est acceptable
+
+Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche fait à `À suivre`, et il reste vrai — mais il change de portée :
+
+- **Le bloc est tenu court par construction.** On met en favori ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate et l'élague : aucune règle à calibrer, aucune dérive à surveiller.
+- **Il n'y a plus rien à rattraper.** L'état par défaut — pas de favori — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.
+- **Aucune calibration entre praticiens.** Une étoile est une étoile.
+
+## 4. Tri, filtre, historique
+
+| Règle | Détail |
+|-------|--------|
+| **Favoris en tête, toujours** | Clé de tri primaire permanente, et non une colonne parmi d'autres. Quel que soit l'entête cliqué, le bloc des favoris reste en haut et le tri choisi s'applique à l'intérieur de chaque bloc. |
+| **Un clic, pas de confirmation** | L'étoile bascule, la ligne rejoint son bloc. Annulable par un second clic. |
+| **« Favoris seulement »** | Même case que dans la fenêtre des modèles, au même endroit. |
+| **Conservé dans l'historique** | Mise en favori et retrait datés et signés dans l'historique du dossier. Le favori reste attaché à l'épisode, y compris après clôture. |
+| **Impression** | Étoile pleine ou vide : la forme porte l'information sans la couleur, rien de particulier à prévoir. |
+
+Point laissé de côté volontairement : dans la fenêtre des modèles, la colonne étoile porte une flèche de tri et peut être inversée. Ici la règle est « toujours en tête », donc l'entête n'est pas une cible de tri. Si la symétrie exacte est préférée, c'est une ligne à changer.
+
+## 5. Les solutions étudiées qui ne convenaient pas
+
+Archive des quatre représentations explorées avant d'en arriver au favori. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : **elles inventaient un vocabulaire visuel que XMED n'a pas**, et demandaient une calibration que le favori supprime.
+
+| Piste | Verdict |
+|-------|---------|
+| **Trois petits carrés** (3 rouges / 2 orange / 1 vert, gouttière à gauche) | La plus aboutie des quatre : on compte au lieu de mesurer, et le compte survit à l'impression comme au daltonisme. Écartée pour une seule raison — elle demande de choisir un niveau, donc une convention partagée. **À garder en réserve** si une gradation redevient nécessaire. |
+| **Barre verticale segmentée** | À 24 px de hauteur de ligne, deux segments contre trois se distinguent mal, et un filet plein se lit comme une bordure décorative plutôt que comme une donnée. |
+| **Feu tricolore remplaçant « À suivre »** | Trois pastilles pâles dont celle du niveau se sature au clic. Posait trois marques colorées sur chaque ligne : la distinction tenait à une saturation et non à une quantité, écart bien plus faible au milieu d'une masse chromatique uniforme. |
+| **Rang manuel** (flèches haut/bas) | Le coût est celui du dossier et non de l'épisode : chaque nouvel épisode oblige à se situer face à tous les autres. Et deux praticiens qui reclassent s'écrasent l'un l'autre. |
+
+Étaient également attachés à ces pistes, et tombent avec elles : la proposition de niveau pré-remplie à valider (écartée — la machine n'attribue rien), le menu contextuel (écarté — pas de clic droit dans XMED), et le signalement de péremption d'un niveau.
+
+## 6. Ce qui reste à trancher
+
+| Sujet | État |
+|-------|------|
+| **Favori partagé ou personnel** | **Le point principal.** Dans la fenêtre des modèles, le favori est manifestement propre à l'utilisateur. Pour un dossier patient je recommande l'inverse : **partagé, attaché au dossier, signé de son auteur** — la liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si le favori est tenu pour un pur confort de navigation. |
+| **Coexistence avec « À suivre »** | **Résolue sur le principe**, à valider à l'usage : affirmation clinique d'un côté, décision de navigation de l'autre. À vérifier qu'elles ne soient pas remplies au hasard l'une pour l'autre. |
+| **Entête de la colonne étoile** | **Ouvert.** Non triable ici pour tenir la règle « toujours en tête » ; triable dans la fenêtre des modèles. À décider si la symétrie prime sur la règle. |
+| **Les trois niveaux plus tard** | **En réserve.** Si le bloc de favoris enfle sur les dossiers très lourds, la piste des trois carrés est documentée et prête à être reprise. |
+
+---
+
+*Le dossier d'exemple est dérivé d'un cas réel : libellés et codes CIM10 conservés, jours et mois des dates de début décalés, notes libres généralisées.*

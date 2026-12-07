@@ -6,37 +6,48 @@ Proposition d'ergonomie pour le module **« Episodes et suivis en cours »** d'u
 
 > **Voir d'emblée ce qui doit être priorisé et important.**
 
-Le cadre trie aujourd'hui par libellé ou par date — deux critères sans information clinique. On ajoute un niveau **importance du suivi** à trois valeurs, rendu par trois petits carrés, et on trie dessus.
+La solution retenue est le **favori** : une étoile par ligne, les favoris toujours en tête, une case « Favoris seulement ».
+
+## La règle qui prime sur toutes les autres
+
+**Coller aux standards XMED existants.** Le favori a été retenu parce que la fenêtre de sélection des modèles d'examens fait déjà exactement cela — même glyphe, mêmes favoris en tête, même case « Favoris seulement ». Les quatre solutions écartées étaient plus fines mais inventaient un vocabulaire visuel que le logiciel n'a pas.
+
+Avant de proposer quoi que ce soit, chercher si XMED le fait déjà ailleurs. La cohérence avec l'existant l'emporte sur la finesse du signal.
 
 ## Contraintes du produit — non négociables
 
-- **Rien n'est attribué par la machine.** À la création d'un épisode, la colonne est vide et le reste jusqu'à décision du praticien. Ni déduction depuis le CIM10 / CISP / ALD / « À suivre », ni proposition pré-remplie à valider, **même si une règle paraît logique sur le moment**. Ce point a été tranché explicitement après avoir été rediscuté : ne pas le rouvrir sans demande.
-- **Le logiciel n'utilise pas le clic droit.** Aucune solution ne peut reposer sur un menu contextuel. La multi-sélection se traite par la touche appliquée aux lignes sélectionnées.
-- **Le rouge du libellé appartient à l'ALD** (`#C00000`). L'importance ne s'exprime jamais par la couleur du texte.
-- **Le compte de carrés 3 / 2 / 1 n'est pas décoratif.** Rouge/orange/vert est l'axe qu'une deutéranopie ne distingue pas (~8 % des hommes), et le compte est la seule information qui survive à l'impression noir et blanc du module.
+- **Rien n'est attribué par la machine.** Aucune étoile posée sans décision du praticien. Ni déduction depuis le CIM10 / CISP / ALD / « À suivre », ni proposition pré-remplie à valider, **même si une règle paraît logique sur le moment**. Point tranché explicitement après avoir été rediscuté : ne pas le rouvrir sans demande.
+- **Le logiciel n'utilise pas le clic droit.** Aucune solution ne peut reposer sur un menu contextuel.
+- **Le rouge du libellé appartient à l'ALD** (`#C00000`), et le rouge des notes aux notes existantes. Ne pas s'en servir pour autre chose.
+- **La mise en favori est conservée dans l'historique** du dossier : datée, signée, retrait compris.
 
-## Vocabulaire — arrêté avec Sophie (équipe dev)
+## Sémantique — la distinction à ne pas perdre
 
-- Le champ s'appelle **Importance**, jamais « Priorité ».
-- Valeurs **haute / moyenne / basse**, jamais 1-2-3, jamais P1/P2/P3. Les chiffres n'existent que comme raccourcis clavier.
-- Écrire **« importance du suivi »** en toutes lettres où la place le permet : « importance » seul dérive vers l'importance de la maladie, lecture que la proposition écarte.
+Le favori n'est **pas** la case « À suivre », et ce n'est pas une redondance :
 
-## Sémantique — le piège principal
+- `À suivre` est une **affirmation clinique sur l'épisode** — cette pathologie appelle une surveillance.
+- Le favori est une **décision de navigation du praticien** — celui-là, je veux le voir en premier.
 
-Le niveau mesure la **charge de surveillance actuelle**, pas la gravité intrinsèque. Un cancer en rémission redescend ; une sciatique aiguë reste en bas. Et surtout : **l'incertitude élève le niveau au même titre que la gravité** — un nodule pulmonaire sans précision n'est pas un diagnostic grave, c'est un diagnostic absent, et c'est pour ça qu'il est haut. C'est le point le plus facile à aplatir en résumant.
+Les deux ne coïncident pas toujours. C'est ce qui justifie un champ distinct, et c'est le point le plus facile à aplatir en résumant.
 
 ## Rendu
 
-Gouttière de 32 px à l'extrême gauche, fond gris conservé même sur ligne sélectionnée, mais triable au clic. Trois carrés de 7 px espacés de 2 px : haute `#D33A2C`, moyenne `#DB7500`, basse `#2E8B45`, emplacements non atteints `#DCDCDC`. Colonne entièrement vide si aucun niveau n'est posé — ne jamais la confondre visuellement avec un niveau bas.
+Colonne étoile de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Étoile pleine `#d4951a`, creuse `#b7bbc0`. Clic gauche : bascule, et la ligne rejoint ou quitte le bloc de tête immédiatement — le mouvement est le retour d'information, pas de confirmation.
 
-Trois représentations ont été étudiées puis écartées : barre verticale segmentée, feu tricolore remplaçant « À suivre », rang manuel. Elles restent documentées avec leur maquette dans `index.html` §02 — **ne pas les supprimer**, elles portent l'historique des arbitrages.
+Tri : **favoris en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne étoile n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
+
+## Les solutions écartées — ne pas les supprimer
+
+Quatre pistes sont archivées en section 05 de `index.html` avec leur maquette et leur verdict : trois petits carrés (la plus aboutie, à garder en réserve), barre verticale segmentée, feu tricolore remplaçant « À suivre », rang manuel. Elles portent l'historique de l'arbitrage.
+
+Tombent avec elles, et ne doivent pas revenir sans demande : la proposition de niveau pré-remplie à valider, le menu contextuel, le signalement de péremption d'un niveau, et le vocabulaire « Importance / haute / moyenne / basse » (qui n'a plus d'objet depuis que l'échelle a disparu).
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---------|------|
 | `index.html` | La maquette publiée, servie par GitHub Pages à la racine. **Ne pas renommer** : l'URL Pages et celle de l'artifact Claude sont liées à ce chemin. |
-| `Modele-priorite-suivi.md` | La même proposition en texte, lisible en diff. |
+| `Proposition-favoris.md` | La même proposition en texte, lisible en diff. |
 | `README.md` | Porte d'entrée du dépôt. |
 
 Les trois se tiennent : une décision changée doit l'être dans les trois.
@@ -48,7 +59,7 @@ Reprise **exacte** du design de la maquette Prévention (`matthieuanex-lagoon.gi
 - Tokens : `--paper #f6f4f0`, `--ink #22201d`, `--ink-soft #5c5751`, `--rule #ddd8d0`, `--card #ffffff`, `--accent #9c3d2a`, `--accent-soft #f3e7e3`.
 - Georgia pour les titres, sans-serif système pour le texte. Page mono-thème, sans mode sombre : choix de série, pas oubli.
 - Structure : `header.top` collant, `.hero` + `.phases` + `.version`, sections numérotées `.sec-num` / `h2`, `blockquote` pour la thèse, `.shots` / `.shot` / `figcaption` pour les maquettes, `.essayez` pour l'interactif, `.hint` en italique, `table.decisions` pour les tableaux.
-- Les maquettes d'IHM utilisent le vocabulaire `.wf` (WinForms) de la page Prévention.
+- Les maquettes d'IHM utilisent le vocabulaire `.wf`, calqué sur XMED : bandeau bleu `.cadre-tt` du cadre compact, `.ghead` / `.grow`, `.barre-filtre` avec champ de recherche et case « Favoris seulement ».
 
 Ne pas y réintroduire de mode sombre ni d'autre famille typographique.
 
@@ -56,31 +67,31 @@ Ne pas y réintroduire de mode sombre ni d'autre famille typographique.
 
 Un composant en fin de fichier la pilote. Contrat DOM à respecter si l'on touche au balisage :
 
-- conteneur `.grille` avec `tabindex="0"` ; lignes `.grow` portant `data-imp` (`1|2|3`, `0` = aucune), `data-lib`, `data-deb` (ISO) ;
-- cellule `.k-i` — **contenu rendu par le script**, ne rien y écrire en dur ; `.k-dc` porte le dernier contact au format `jj/mm/aaaa` (clé de tri secondaire) ;
-- `.statut` en frère de `.grille` dans `.win` ; chips `[data-tri="imp|lib|deb"]` et bouton `[data-action="retrier"]` dans la même `<figure>`.
+- conteneur `.grille` ; lignes `.grow` portant `data-fav` (`0|1`), `data-lib`, `data-deb` (ISO) ;
+- cellule `.k-fav` — **contenu rendu par le script**, ne rien y écrire en dur ;
+- `.statut` en frère de `.grille` dans `.win` ; chips `[data-tri="lib|deb"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre`.
 
-Comportements implémentés, qui sont autant d'assertions de la proposition : clic en trois zones avec aperçu au survol, re-clic du niveau actif qui l'efface, `1` `2` `3` `0` au clavier, `Ctrl+Z`, compteur vivant, **absence de re-tri pendant l'édition** avec bouton « Réappliquer le tri », réinitialisation par le lien de la barre de navigation.
-
-Ne pas dupliquer d'identifiant : les lignes vivent dans `#grille-lignes`.
+Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, favoris en tête quel que soit le tri, filtre « Favoris seulement », compteur vivant, réinitialisation par le lien de la barre de navigation.
 
 ## Données d'exemple — le dépôt est public
 
-Dépôt `matthieuanex-lagoon/episodes_de_soins`, **public**, avec Pages actif. Le dossier d'exemple est dérivé d'un cas réel : libellés cliniques, codes CIM10 et niveaux conservés parce qu'ils font la valeur de la démonstration ; **jours et mois des dates de début décalés, notes libres généralisées**.
+Dépôt `matthieuanex-lagoon/episodes_de_soins`, **public**, avec Pages actif. Le dossier d'exemple est dérivé d'un cas réel : libellés cliniques et codes CIM10 conservés parce qu'ils font la valeur de la démonstration ; **jours et mois des dates de début décalés, notes libres généralisées**.
 
 Avant tout commit, vérifier qu'aucune donnée patient verbatim n'a été réintroduite — l'historique git ne se purge pas.
 
 ## Publication
 
-- **GitHub Pages** : https://matthieuanex-lagoon.github.io/episodes_de_soins/ (branche `main`, dossier racine).
+- **GitHub Pages** : https://matthieuanex-lagoon.github.io/episodes_de_soins/ (branche `main`, dossier racine). `.nojekyll` est présent : la page est servie telle quelle.
 - L'artifact Claude se met à jour en republiant le même chemin de fichier.
 - Pas de `gh` CLI sur cette machine ; le credential manager Windows porte les accès GitHub. Commits rédigés en français.
+- **Déploiements Pages en échec le 26/08/2026** (`startup_failure` sur le workflow dynamique, après un passage dans les réglages Pages). Si cela se reproduit : vérifier que les Actions sont autorisées pour le dépôt, relancer le run, ou ré-enregistrer la source Pages.
 
 ## État des arbitrages
 
 | Sujet | État |
 |-------|------|
-| Représentation, vocabulaire, saisie, tri | Arrêtés |
-| Coloration rouge du libellé ALD | **Ouvert** |
-| Recouvrement avec la case « À suivre » | **Ouvert** |
-| Vieillissement des niveaux | **À étudier** — porterait sur la cellule `Dernier contact`, jamais sur les carrés |
+| Favori binaire, étoile, favoris en tête, filtre | Arrêtés |
+| **Favori partagé au dossier ou propre à chaque praticien** | **Ouvert — point principal.** Recommandation : partagé et signé de son auteur. |
+| Coexistence avec « À suivre » | **Résolue sur le principe**, à valider à l'usage |
+| Entête de la colonne étoile triable ou non | **Ouvert** |
+| Retour éventuel d'une gradation à trois niveaux | **En réserve** — la piste des trois carrés est documentée |
