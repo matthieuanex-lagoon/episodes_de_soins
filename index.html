@@ -64,7 +64,7 @@
   blockquote { margin: 26px 0; padding: 20px 26px; background: var(--accent-soft); border-left: 3px solid var(--accent); font-family: Georgia, serif; font-size: 21px; line-height: 1.45; max-width: 60ch; }
 
   figure { margin: 0; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 26px; margin-top: 26px; align-items: start; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 26px; margin-top: 26px; align-items: start; }
   .shot { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 20px; overflow-x: auto; }
   .shot.is-now { background: #fbfaf8; }
   .shot figcaption { font-size: 13px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 14px; font-weight: 600; }
@@ -122,7 +122,7 @@
   .wf .vide-grille { background: #e9e9e9; height: 46px; }
   .wf .hscroll { height: 15px; background: #f0f0f0; border-top: 1px solid #d0d4d8; display: flex; align-items: center; gap: 3px; padding: 0 3px; color: #6b7075; font-size: 8px; }
   .wf .hscroll i { display: block; height: 9px; background: #cdd1d5; flex: 1; }
-  .wf .btns-d { display: flex; flex-direction: column; gap: 7px; width: 142px; flex-shrink: 0; }
+  .wf .btns-d { display: flex; flex-direction: column; gap: 7px; width: 126px; flex-shrink: 0; }
   .wf .btn { height: 23px; border: 1px solid #adadad; background: linear-gradient(#fdfdfd,#e8e8e8); display: flex; align-items: center; justify-content: center; }
   .wf .btn.def { border: 2px solid #3c7fb1; }
   .wf .btn.off { color: #a3a3a3; background: #f4f4f4; }
@@ -152,11 +152,11 @@
 
   /* colonnes */
   .wf .k-fav { width: 30px; display: flex; justify-content: center; align-items: center; }
-  .wf .k-act { width: 52px; }
-  .wf .k-deb { width: 84px; } .wf .k-lib { width: 250px; } .wf .k-note { width: 170px; }
-  .wf .k-dc { width: 96px; } .wf .k-cim { width: 58px; }
+  .wf .k-act { width: 44px; }
+  .wf .k-deb { width: 76px; } .wf .k-lib { width: 196px; } .wf .k-note { width: 170px; }
+  .wf .k-dc { width: 86px; } .wf .k-cim { width: 52px; }
   .wf .k-ald, .wf .k-at { width: 40px; justify-content: center; display: flex; align-items: center; }
-  .wf .k-dald { width: 74px; } .wf .k-fald { width: 64px; } .wf .k-pts { width: 24px; }
+  .wf .k-dald { width: 66px; } .wf .k-fald { width: 56px; } .wf .k-pts { width: 24px; }
   .wf .k-ck { width: 28px; justify-content: center; display: flex; align-items: center; }
   .wf .k-nom { width: 230px; } .wf .k-par { width: 110px; } .wf .k-nb { width: 62px; } .wf .k-pub { width: 62px; justify-content: center; display: flex; align-items: center; }
 
@@ -202,6 +202,7 @@
   <div class="top-in">
     <div class="top-title">XMED — Module <em>Épisodes de soins</em></div>
     <nav class="top-nav">
+      <a href="#demo">Essayez</a>
       <a href="#probleme">Le problème</a>
       <a href="#precedent">Le précédent</a>
       <a href="#proposition">La proposition</a>
@@ -239,106 +240,10 @@
   </div>
 </div>
 
-<section id="probleme">
+<section id="demo">
   <div class="sec-num">01</div>
-  <h2>Le problème</h2>
-  <p class="wide">Le cadre n'est pas mal trié : il est trié sur des critères qui ne portent aucune information clinique. L'ordre alphabétique classe sur la première lettre d'un libellé, l'ordre chronologique sur le moment où quelqu'un a ouvert une ligne.</p>
-
-  <blockquote>Voir d'emblée ce qui doit être priorisé et important.</blockquote>
-
-  <div class="shots">
-    <figure class="shot is-now">
-      <figcaption>Aujourd'hui — tri alphabétique</figcaption>
-      <div class="wf">
-        <div class="cadre" style="min-width:560px">
-          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
-          <div class="ghead"><div class="ind"></div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
-          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
-          <div class="vide-cadre"></div>
-        </div>
-      </div>
-      <p class="hint">L'AVC ischémique est en troisième position parce qu'il commence par un A. Le vertige positionnel bénin, ouvert ce matin, occupe la même ligne que tout le reste — et passerait en tête d'un tri par date.</p>
-    </figure>
-  </div>
-
-  <p class="wide" style="margin-top:26px">La case <em>À suivre</em> a déjà servi de contournement. Elle ne suffit pas, pour une raison qui n'est pas son caractère binaire : elle répond à une autre question. <em>À suivre</em> est une <strong>affirmation clinique sur l'épisode</strong> — cette pathologie appelle une surveillance. Ce que le praticien cherche en ouvrant le dossier est autre chose : <strong>une décision de navigation</strong> — celui-là, je veux le voir en premier. Les deux ne coïncident pas toujours, et c'est pour cela qu'un champ distinct se justifie.</p>
-</section>
-
-<section id="precedent">
-  <div class="sec-num">02</div>
-  <h2>Le geste existe déjà dans XMED</h2>
-  <p class="wide">C'est l'argument central de cette proposition, et il vaut plus que toutes les finesses des pistes écartées : <strong>il n'y a rien de nouveau à concevoir</strong>. La fenêtre de sélection des modèles d'examens utilise déjà une étoile par ligne, remonte les favoris en tête de liste, et offre une case <em>Favoris seulement</em>. Le comportement proposé ici est <strong>exactement celui-là</strong>, appliqué aux épisodes.</p>
-
-  <div class="shots">
-    <figure class="shot">
-      <figcaption>XMED aujourd'hui — sélection d'un modèle d'examens</figcaption>
-      <div class="wf">
-        <div class="win" style="min-width:560px; border-color:#9aa0a6">
-          <div class="barre-filtre">
-            <div class="champ">Rechercher par nom ou par examen</div>
-            <label style="display:flex; align-items:center; gap:6px; color:#1b1b1b"><span class="box"></span> Favoris seulement</label>
-          </div>
-          <div class="ghead"><div class="k-ck"><span class="box"></span></div><div class="k-fav">▼</div><div class="k-nom">Nom</div><div class="k-par">Créée par</div><div class="k-nb">Exame…</div><div class="k-pub">Publique</div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">000-MRC check</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-Check-up femme (élargi)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-HTA+PSA+Protéinurie</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">Hba1c - M3</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">1</div><div class="k-pub"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-annuel Homme &gt; 50 ans + Transa</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Bilan annuel HTA (dt alb/creat)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Check-up femme</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">5</div><div class="k-pub"><span class="box"></span></div></div>
-          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Iono/Urée/Créat</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">2</div><div class="k-pub"><span class="box"></span></div></div>
-        </div>
-      </div>
-      <p class="verdict-mini"><b>Quatre étoiles pleines en haut, les creuses en dessous.</b> Le tri, la colonne, le filtre : tout est déjà écrit et déjà connu des utilisateurs.</p>
-    </figure>
-  </div>
-
-  <h3>Ce que la proposition reprend tel quel</h3>
-  <table class="decisions">
-    <thead><tr><th>Élément</th><th>Déjà en place dans XMED</th></tr></thead>
-    <tbody>
-      <tr><td class="k">L'étoile pleine ou creuse</td><td>Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel.</td></tr>
-      <tr><td class="k">Les favoris en tête</td><td>Comportement identique, déjà visible dans la fenêtre des modèles. L'utilisateur n'a rien à apprendre : il l'a déjà vu ailleurs et s'y attend.</td></tr>
-      <tr><td class="k">La case « Favoris seulement »</td><td>Même libellé, même position en haut à droite de la zone de recherche.</td></tr>
-      <tr><td class="k">Le geste</td><td>Un clic gauche sur une cellule, rien d'autre. Conforme au fait que le logiciel n'utilise pas le clic droit.</td></tr>
-      <tr><td class="k">Le développement</td><td>Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation utilisateur à prévoir.</td></tr>
-    </tbody>
-  </table>
-  <p class="wide" style="margin-top:22px">Les quatre pistes de la section 05 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, et une convention à faire adopter par l'équipe. <strong>Cohérence avec l'existant contre finesse du signal : le premier l'emporte</strong>, parce qu'il s'adopte sans effort et qu'il ne crée pas de dette d'apprentissage.</p>
-</section>
-
-<section id="proposition">
-  <div class="sec-num">03</div>
-  <h2>La proposition</h2>
-  <p class="wide">Une colonne d'étoiles de 30 px en tête de grille. Clic sur l'étoile : elle bascule. Les lignes en favori remontent en tête, et y restent quel que soit le tri choisi sur les autres colonnes.</p>
-
-  <div class="shots">
-    <figure class="shot">
-      <figcaption>Feuille globale — le même dossier, avec les favoris</figcaption>
-      <div class="wf">
-        <div class="cadre" style="min-width:560px">
-          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
-          <div class="ghead"><div class="ind"></div><div class="k-fav">★</div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
-          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
-          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
-          <div class="vide-cadre" style="height:46px"></div>
-        </div>
-      </div>
-      <p class="hint">Deux étoiles suffisent à redresser le dossier. Le reste garde son ordre alphabétique, inchangé. La colonne s'intercale entre la gouttière d'indicateur et <em>Début</em>, et coûte 30 px à un cadre qui en a la place.</p>
-    </figure>
-  </div>
-
+  <h2>Essayez</h2>
+  <p class="wide">La fenêtre telle qu'elle serait, avec la colonne d'étoiles. Cliquez une étoile : la ligne rejoint le bloc de tête, ou le quitte. Changez le tri, cochez « Favoris seulement », sélectionnez une ligne pour voir le panneau du bas suivre. Le reste du document explique pourquoi.</p>
   <div class="shots">
     <figure class="shot">
       <figcaption>Vue détaillée — Episodes et suivis en cours</figcaption>
@@ -350,7 +255,7 @@
         <span class="aide" style="margin-left:8px">Les favoris restent en tête dans les deux cas.</span>
       </div>
       <div class="wf">
-        <div class="fen" style="min-width:880px">
+        <div class="fen" style="min-width:800px">
           <div class="fen-tt"><span class="appico"></span><span>Episodes et suivis en cours</span><span class="fen-btns"><span>—</span><span>❐</span><span>✕</span></span></div>
           <div class="fen-corps">
             <div style="flex:1; min-width:0">
@@ -440,6 +345,108 @@
       <p class="hint">Cliquez les étoiles : la ligne rejoint immédiatement le bloc de tête, ou le quitte. Ce mouvement est la meilleure explication de la règle — inutile de l'écrire dans une infobulle. Cochez <em>Favoris seulement</em> pour ne garder que l'essentiel.</p>
     </figure>
   </div>
+</section>
+<section id="probleme">
+  <div class="sec-num">02</div>
+  <h2>Le problème</h2>
+  <p class="wide">Le cadre n'est pas mal trié : il est trié sur des critères qui ne portent aucune information clinique. L'ordre alphabétique classe sur la première lettre d'un libellé, l'ordre chronologique sur le moment où quelqu'un a ouvert une ligne.</p>
+
+  <blockquote>Voir d'emblée ce qui doit être priorisé et important.</blockquote>
+
+  <div class="shots">
+    <figure class="shot is-now">
+      <figcaption>Aujourd'hui — tri alphabétique</figcaption>
+      <div class="wf">
+        <div class="cadre" style="min-width:560px">
+          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
+          <div class="ghead"><div class="ind"></div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+          <div class="vide-cadre"></div>
+        </div>
+      </div>
+      <p class="hint">L'AVC ischémique est en troisième position parce qu'il commence par un A. Le vertige positionnel bénin, ouvert ce matin, occupe la même ligne que tout le reste — et passerait en tête d'un tri par date.</p>
+    </figure>
+  </div>
+
+  <p class="wide" style="margin-top:26px">La case <em>À suivre</em> a déjà servi de contournement. Elle ne suffit pas, pour une raison qui n'est pas son caractère binaire : elle répond à une autre question. <em>À suivre</em> est une <strong>affirmation clinique sur l'épisode</strong> — cette pathologie appelle une surveillance. Ce que le praticien cherche en ouvrant le dossier est autre chose : <strong>une décision de navigation</strong> — celui-là, je veux le voir en premier. Les deux ne coïncident pas toujours, et c'est pour cela qu'un champ distinct se justifie.</p>
+</section>
+
+<section id="precedent">
+  <div class="sec-num">03</div>
+  <h2>Le geste existe déjà dans XMED</h2>
+  <p class="wide">C'est l'argument central de cette proposition, et il vaut plus que toutes les finesses des pistes écartées : <strong>il n'y a rien de nouveau à concevoir</strong>. La fenêtre de sélection des modèles d'examens utilise déjà une étoile par ligne, remonte les favoris en tête de liste, et offre une case <em>Favoris seulement</em>. Le comportement proposé ici est <strong>exactement celui-là</strong>, appliqué aux épisodes.</p>
+
+  <div class="shots">
+    <figure class="shot">
+      <figcaption>XMED aujourd'hui — sélection d'un modèle d'examens</figcaption>
+      <div class="wf">
+        <div class="win" style="min-width:560px; border-color:#9aa0a6">
+          <div class="barre-filtre">
+            <div class="champ">Rechercher par nom ou par examen</div>
+            <label style="display:flex; align-items:center; gap:6px; color:#1b1b1b"><span class="box"></span> Favoris seulement</label>
+          </div>
+          <div class="ghead"><div class="k-ck"><span class="box"></span></div><div class="k-fav">▼</div><div class="k-nom">Nom</div><div class="k-par">Créée par</div><div class="k-nb">Exame…</div><div class="k-pub">Publique</div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">000-MRC check</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-Check-up femme (élargi)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">6</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">001-HTA+PSA+Protéinurie</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-nom">Hba1c - M3</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">1</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-annuel Homme &gt; 50 ans + Transa</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Bilan annuel HTA (dt alb/creat)</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">8</div><div class="k-pub"><span class="box">✓</span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Check-up femme</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">5</div><div class="k-pub"><span class="box"></span></div></div>
+          <div class="grow"><div class="k-ck"><span class="box"></span></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-nom">001-Iono/Urée/Créat</div><div class="k-par">ANEX Matthieu</div><div class="k-nb">2</div><div class="k-pub"><span class="box"></span></div></div>
+        </div>
+      </div>
+      <p class="verdict-mini"><b>Quatre étoiles pleines en haut, les creuses en dessous.</b> Le tri, la colonne, le filtre : tout est déjà écrit et déjà connu des utilisateurs.</p>
+    </figure>
+  </div>
+
+  <h3>Ce que la proposition reprend tel quel</h3>
+  <table class="decisions">
+    <thead><tr><th>Élément</th><th>Déjà en place dans XMED</th></tr></thead>
+    <tbody>
+      <tr><td class="k">L'étoile pleine ou creuse</td><td>Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel.</td></tr>
+      <tr><td class="k">Les favoris en tête</td><td>Comportement identique, déjà visible dans la fenêtre des modèles. L'utilisateur n'a rien à apprendre : il l'a déjà vu ailleurs et s'y attend.</td></tr>
+      <tr><td class="k">La case « Favoris seulement »</td><td>Même libellé, même position en haut à droite de la zone de recherche.</td></tr>
+      <tr><td class="k">Le geste</td><td>Un clic gauche sur une cellule, rien d'autre. Conforme au fait que le logiciel n'utilise pas le clic droit.</td></tr>
+      <tr><td class="k">Le développement</td><td>Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation utilisateur à prévoir.</td></tr>
+    </tbody>
+  </table>
+  <p class="wide" style="margin-top:22px">Les quatre pistes de la section 05 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, et une convention à faire adopter par l'équipe. <strong>Cohérence avec l'existant contre finesse du signal : le premier l'emporte</strong>, parce qu'il s'adopte sans effort et qu'il ne crée pas de dette d'apprentissage.</p>
+</section>
+
+<section id="proposition">
+  <div class="sec-num">04</div>
+  <h2>La proposition</h2>
+  <p class="wide">Une colonne d'étoiles de 30 px en tête de grille. Clic sur l'étoile : elle bascule. Les lignes en favori remontent en tête, et y restent quel que soit le tri choisi sur les autres colonnes.</p>
+
+  <div class="shots">
+    <figure class="shot">
+      <figcaption>Feuille globale — le même dossier, avec les favoris</figcaption>
+      <div class="wf">
+        <div class="cadre" style="min-width:560px">
+          <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
+          <div class="ghead"><div class="ind"></div><div class="k-fav">★</div><div class="k-deb">Début</div><div class="k-lib">Episode ▲</div><div class="k-note">Notes</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb ald">14/09/2025</div><div class="k-lib ald">AVC ischémique</div><div class="k-note note">AVC lacunaire — surveillance</div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile on">★</span></div><div class="k-deb">09/06/2026</div><div class="k-lib">Thyroïdectomie</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">27/05/2024</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-note"></div></div>
+          <div class="grow selbleu"><div class="ind" style="background:#2d5f93; color:#fff">▶</div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">18/02/2026</div><div class="k-lib">Autres prurits</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">14/09/2025</div><div class="k-lib">Goitre</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">05/11/1999</div><div class="k-lib">Non-Classé</div><div class="k-note"></div></div>
+          <div class="grow"><div class="ind"></div><div class="k-fav"><span class="etoile">☆</span></div><div class="k-deb">07/12/2026</div><div class="k-lib">VPPB (vertige positionnel paroxystique bénin)</div><div class="k-note"></div></div>
+          <div class="vide-cadre" style="height:46px"></div>
+        </div>
+      </div>
+      <p class="hint">Deux étoiles suffisent à redresser le dossier. Le reste garde son ordre alphabétique, inchangé. La colonne s'intercale entre la gouttière d'indicateur et <em>Début</em>, et coûte 30 px à un cadre qui en a la place.</p>
+    </figure>
+  </div>
+
+
 
   <h3>Ce que ce modèle abandonne, et pourquoi c'est acceptable</h3>
   <p class="wide">Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche que j'avais fait à la case <em>À suivre</em>, et il reste vrai. Mais il change de portée, pour trois raisons :</p>
@@ -451,7 +458,7 @@
 </section>
 
 <section id="tri">
-  <div class="sec-num">04</div>
+  <div class="sec-num">05</div>
   <h2>Tri, filtre, historique</h2>
 
   <table class="decisions">
@@ -469,7 +476,7 @@
 </section>
 
 <section id="ecartees">
-  <div class="sec-num">05</div>
+  <div class="sec-num">06</div>
   <h2>Les solutions étudiées qui ne convenaient pas</h2>
   <p class="wide">Archive des quatre représentations explorées avant d'en arriver au favori. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : <strong>elles inventaient un vocabulaire visuel que XMED n'a pas</strong>, et demandaient au praticien une calibration que le favori supprime. Elles sont conservées pour mémoire de l'arbitrage, et parce que l'une d'elles pourrait être reprise si le besoin d'une gradation réapparaissait.</p>
 
@@ -524,7 +531,7 @@
 </section>
 
 <section id="reste">
-  <div class="sec-num">06</div>
+  <div class="sec-num">07</div>
   <h2>Ce qui reste à trancher</h2>
 
   <table class="decisions">
