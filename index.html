@@ -187,12 +187,7 @@
 
   /* interactivité */
   .grille { outline: none; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
-  .chips .lab { font-size: 13px; color: var(--ink-soft); margin-right: 4px; }
-  .chip { font-size: 13px; height: 24px; display: inline-flex; align-items: center; padding: 0 12px; border: 1px solid var(--rule); border-radius: 12px; background: #fff; cursor: pointer; user-select: none; color: var(--ink-soft); font-family: inherit; }
-  .chip:hover { border-color: #c9a99f; color: var(--accent); }
-  .chip[aria-pressed="true"] { background: var(--accent-soft); border-color: #ddc9c2; color: var(--accent); font-weight: 600; }
-  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .wf .ghead .fl { margin-left: auto; font-size: 8px; color: #4a5058; }
   .aide { font-size: 13px; color: var(--ink-soft); }
 </style>
 </head>
@@ -243,17 +238,11 @@
 <section id="demo">
   <div class="sec-num">01</div>
   <h2>Essayez</h2>
-  <p class="wide">La fenêtre telle qu'elle serait, avec la colonne d'étoiles. Cliquez une étoile : la ligne rejoint le bloc de tête, ou le quitte. Changez le tri, cochez « Favoris seulement », sélectionnez une ligne pour voir le panneau du bas suivre. Le reste du document explique pourquoi.</p>
+  <p class="wide">La fenêtre telle qu'elle serait, avec la colonne d'étoiles. Cliquez une étoile : la ligne rejoint le bloc de tête, ou le quitte. <strong>Triez en cliquant un entête de colonne</strong> — un second clic inverse le sens, et les favoris restent en tête dans tous les cas. Cochez « Favoris seulement », sélectionnez une ligne pour voir le panneau du bas suivre. Le reste du document explique pourquoi.</p>
   <div class="shots">
     <figure class="shot">
       <figcaption>Vue détaillée — Episodes et suivis en cours</figcaption>
       <span class="essayez">Essayez</span>
-      <div class="chips">
-        <span class="lab">Trier par</span>
-        <button type="button" class="chip" data-tri="lib" aria-pressed="true">Libellé</button>
-        <button type="button" class="chip" data-tri="deb" aria-pressed="false">Début</button>
-        <span class="aide" style="margin-left:8px">Les favoris restent en tête dans les deux cas.</span>
-      </div>
       <div class="wf">
         <div class="fen" style="min-width:800px">
           <div class="fen-tt"><span class="appico"></span><span>Episodes et suivis en cours</span><span class="fen-btns"><span>—</span><span>❐</span><span>✕</span></span></div>
@@ -266,10 +255,14 @@
               </div>
               <div style="border:1px solid #cfd3d7; background:#fff">
                 <div class="ghead">
-                  <div class="ind"></div><div class="k-fav">★</div><div class="k-act">Acteur</div>
-                  <div class="k-lib tri">Libellé ▲</div><div class="k-deb tri">Début</div><div class="k-dc tri">Dernier contact ▼</div>
+                  <div class="ind"></div><div class="k-fav" title="Les favoris restent en tête quel que soit le tri">★</div>
+                  <div class="k-act tri" data-col="act" role="columnheader">Acteur</div>
+                  <div class="k-lib tri" data-col="lib" role="columnheader">Libellé</div>
+                  <div class="k-deb tri" data-col="deb" role="columnheader">Début</div>
+                  <div class="k-dc tri" data-col="dc" role="columnheader">Dernier contact</div>
                   <div class="k-note">Notes</div><div class="k-ald">ALD</div><div class="k-dald">Début ALD</div>
-                  <div class="k-fald">Fin ALD</div><div class="k-pts">…</div><div class="k-cim">CIM10</div>
+                  <div class="k-fald">Fin ALD</div><div class="k-pts">…</div>
+                  <div class="k-cim tri" data-col="cim" role="columnheader">CIM10</div>
                 </div>
                 <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, favoris modifiables">
                   <div class="grow" data-fav="1" data-lib="AVC ischémique" data-deb="2025-09-14" data-age="62" data-notes="AVC lacunaire — surveillance"><div class="ind"></div><div class="k-fav"></div><div class="k-act ald">MAN</div><div class="k-lib ald">AVC ischémique</div><div class="k-deb ald">14/09/2025</div><div class="k-dc ald">07/12/2026</div><div class="k-note note">AVC lacunaire — surveillance</div><div class="k-ald"><span class="box">✓</span></div><div class="k-dald">14/09/2025</div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim ald">I63.9</div></div>
@@ -557,11 +550,12 @@
   function init(grille) {
     var fig = grille.closest('figure') || document;
     var statut = fig.querySelector('.statut');
-    var chips = Array.prototype.slice.call(fig.querySelectorAll('[data-tri]'));
+    var entetes = Array.prototype.slice.call(fig.querySelectorAll('.ghead [data-col]'));
     var lblFiltre = fig.querySelector('#lbl-filtre');
     var boxFiltre = fig.querySelector('#box-filtre');
     var lignes = Array.prototype.slice.call(grille.children);
-    var mode = 'lib';
+    var tri = 'lib';
+    var sens = 1;
     var filtre = false;
     var depart = lignes.map(function (r) { return { row: r, fav: r.dataset.fav }; });
 
@@ -572,20 +566,45 @@
       cell.innerHTML = '<span class="etoile' + (fav ? ' on' : '') + '">' + (fav ? '★' : '☆') + '</span>';
       cell.title = fav ? 'Retirer des favoris' : 'Mettre en favori';
     }
+    function valeur(row, col) {
+      if (col === 'lib') { return row.dataset.lib; }
+      if (col === 'deb') { return row.dataset.deb; }
+      if (col === 'dc') {
+        var cell = row.querySelector('.k-dc');
+        var m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(cell ? cell.textContent.trim() : '');
+        return m ? m[3] + m[2] + m[1] : '';
+      }
+      var c = row.querySelector('.k-' + col);
+      return c ? c.textContent.trim() : '';
+    }
     function ordonne() {
       var t = lignes.slice();
       t.sort(function (a, b) {
         var d = Number(b.dataset.fav) - Number(a.dataset.fav);
         if (d !== 0) { return d; }
-        if (mode === 'deb') { return b.dataset.deb.localeCompare(a.dataset.deb); }
-        return a.dataset.lib.localeCompare(b.dataset.lib, 'fr');
+        var va = valeur(a, tri), vb = valeur(b, tri);
+        if (va === vb) { return a.dataset.lib.localeCompare(b.dataset.lib, 'fr'); }
+        if (va === '') { return 1; }
+        if (vb === '') { return -1; }
+        return sens * va.localeCompare(vb, 'fr');
       });
       return t;
     }
     function appliquer() {
       ordonne().forEach(function (r) { grille.appendChild(r); });
       lignes.forEach(function (r) { r.hidden = filtre && r.dataset.fav !== '1'; });
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.tri === mode ? 'true' : 'false'); });
+      entetes.forEach(function (h) {
+        var actif = h.dataset.col === tri;
+        var fl = h.querySelector('.fl');
+        if (fl) { fl.parentNode.removeChild(fl); }
+        if (actif) {
+          var s = document.createElement('span');
+          s.className = 'fl';
+          s.textContent = sens === 1 ? '▲' : '▼';
+          h.appendChild(s);
+        }
+        h.setAttribute('aria-sort', actif ? (sens === 1 ? 'ascending' : 'descending') : 'none');
+      });
       if (boxFiltre) { boxFiltre.textContent = filtre ? '✓' : ''; }
       if (statut) {
         var n = lignes.filter(function (r) { return r.dataset.fav === '1'; }).length;
@@ -643,8 +662,11 @@
         if (courante) { basculer(courante); }
       });
     }
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () { mode = c.dataset.tri; appliquer(); });
+    entetes.forEach(function (h) {
+      h.addEventListener('click', function () {
+        if (tri === h.dataset.col) { sens = -sens; } else { tri = h.dataset.col; sens = 1; }
+        appliquer();
+      });
     });
     if (lblFiltre) {
       lblFiltre.addEventListener('click', function (ev) { ev.preventDefault(); filtre = !filtre; appliquer(); });
@@ -654,7 +676,7 @@
     selectionner(lignes[0]);
 
     return function () {
-      filtre = false; mode = 'lib';
+      filtre = false; tri = 'lib'; sens = 1;
       depart.forEach(function (e) { e.row.dataset.fav = e.fav; rendre(e.row); });
       appliquer();
       selectionner(lignes[0]);

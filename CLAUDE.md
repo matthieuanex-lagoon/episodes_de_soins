@@ -73,9 +73,9 @@ Un composant en fin de fichier la pilote. Contrat DOM à respecter si l'on touch
 
 - conteneur `.grille` ; lignes `.grow` portant `data-fav` (`0|1`), `data-lib`, `data-deb` (ISO) ;
 - cellule `.k-fav` — **contenu rendu par le script**, ne rien y écrire en dur ;
-- `.statut` en frère de `.grille` dans `.win` ; chips `[data-tri="lib|deb"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre`.
+- `.statut` et les entêtes triables `.ghead [data-col="act|lib|deb|dc|cim"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre`.
 
-Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, favoris en tête quel que soit le tri, filtre « Favoris seulement », compteur vivant, réinitialisation par le lien de la barre de navigation.
+Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, **tri au clic sur l'entête de colonne avec flèche ▲ / ▼ et inversion au second clic** (jamais de contrôle de tri ajouté à côté de la grille — c'est le standard XMED), favoris en tête quel que soit le tri, filtre « Favoris seulement », compteur vivant, panneau de détail lié à la ligne sélectionnée, réinitialisation par le lien de la barre de navigation.
 
 ## Données d'exemple — le dépôt est public
 

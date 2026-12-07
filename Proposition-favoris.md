@@ -54,6 +54,7 @@ Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'es
 
 | Règle | Détail |
 |-------|--------|
+| **Tri au clic sur l'entête** | Comme partout ailleurs dans XMED : un clic sur l'entête trie sur cette colonne, un second inverse le sens, et la flèche ▲ / ▼ marque la colonne active. Aucun contrôle de tri supplémentaire n'est ajouté à la fenêtre. |
 | **Favoris en tête, toujours** | Clé de tri primaire permanente, et non une colonne parmi d'autres. Quel que soit l'entête cliqué, le bloc des favoris reste en haut et le tri choisi s'applique à l'intérieur de chaque bloc. |
 | **Un clic, pas de confirmation** | L'étoile bascule, la ligne rejoint son bloc. Annulable par un second clic. |
 | **« Favoris seulement »** | Même case que dans la fenêtre des modèles, au même endroit. |
