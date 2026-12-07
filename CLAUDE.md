@@ -6,7 +6,7 @@ Proposition d'ergonomie pour le module **« Episodes et suivis en cours »** d'u
 
 > **Voir d'emblée ce qui doit être priorisé et important.**
 
-La solution retenue est l'**épingle** : une étoile par ligne, les épisodes épinglés toujours en tête, une case « Épinglés seulement ».
+La solution retenue est l'**épingle** : une épingle par ligne, les épisodes épinglés toujours en tête, une case « Épinglés seulement ».
 
 ## La règle qui prime sur toutes les autres
 
@@ -16,7 +16,7 @@ Avant de proposer quoi que ce soit, chercher si XMED le fait déjà ailleurs. La
 
 ## Contraintes du produit — non négociables
 
-- **Rien n'est attribué par la machine.** Aucune étoile posée sans décision du praticien. Ni déduction depuis le CIM10 / CISP / ALD / « À suivre », ni proposition pré-remplie à valider, **même si une règle paraît logique sur le moment**. Point tranché explicitement après avoir été rediscuté : ne pas le rouvrir sans demande.
+- **Rien n'est attribué par la machine.** Aucune épingle posée sans décision du praticien. Ni déduction depuis le CIM10 / CISP / ALD / « À suivre », ni proposition pré-remplie à valider, **même si une règle paraît logique sur le moment**. Point tranché explicitement après avoir été rediscuté : ne pas le rouvrir sans demande.
 - **Le logiciel n'utilise pas le clic droit.** Aucune solution ne peut reposer sur un menu contextuel.
 - **Le rouge du libellé appartient à l'ALD** (`#C00000`), et le rouge des notes aux notes existantes. Ne pas s'en servir pour autre chose.
 - **L'épinglage est conservé dans l'historique** du dossier : daté, signé, retrait compris.
@@ -25,7 +25,9 @@ Avant de proposer quoi que ce soit, chercher si XMED le fait déjà ailleurs. La
 
 Le contrôle vient de la fenêtre des modèles d'examens, mais **l'étiquette ne suit pas**. « Favori » dit une préférence ; appliqué à la liste des maladies de quelqu'un, il tombe mal — et en médecine générale l'écran est régulièrement tourné vers le patient. Objection soulevée par Cedric Pradalet, et retenue.
 
-Donc : **« Favoris » reste le nom dans la fenêtre des modèles d'examens, « Épinglé » est le nom dans un dossier patient.** Ne pas uniformiser les deux. L'étoile, elle, est conservée des deux côtés : ce qu'on réutilise d'XMED est le geste, le rendu et le comportement, pas le mot.
+Donc : **« Favoris » reste le nom dans la fenêtre des modèles d'examens, « Épinglé » est le nom dans un dossier patient.** Ne pas uniformiser les deux.
+
+**Le glyphe suit le mot.** L'étoile a d'abord été conservée, puis abandonnée dans le dossier patient au profit d'une **épingle dessinée** : une étoile dit « j'aime », une épingle dit « j'y reviens ». Garder l'étoile en disant « épinglé » laissait à l'écran le décalage même que l'objection pointait. L'étoile reste intacte dans la fenêtre des modèles d'examens, et les maquettes de la section 03 d'`index.html` doivent continuer à la montrer telle quelle — c'est la capture d'XMED tel qu'il est. Ce qu'on réutilise d'XMED est donc le geste, l'emplacement et le comportement, pas le mot ni le dessin.
 
 Partout : « Épingler », « Épinglés seulement », « L'épinglage est conservé dans l'historique ».
 
@@ -40,13 +42,13 @@ Les deux ne coïncident pas toujours. C'est ce qui justifie un champ distinct, e
 
 ## Rendu
 
-Colonne étoile de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Étoile pleine `#d4951a`, creuse `#b7bbc0`. Clic gauche : bascule, et la ligne rejoint ou quitte le bloc de tête immédiatement — le mouvement est le retour d'information, pas de confirmation.
+Colonne d'épingle de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Épingle pleine `#d4951a`, creuse `#b7bbc0` — mêmes tons que l'étoile qu'elle remplace, l'arbitrage des couleurs ne change pas. Le glyphe est un SVG unique, `<symbol id="ico-epingle">` posé en tête de `<body>` et appelé par `<use>` ; plein = `fill`, creux = `stroke` sur le même tracé, donc une seule géométrie à maintenir. Clic gauche : bascule, et la ligne rejoint ou quitte le bloc de tête immédiatement — le mouvement est le retour d'information, pas de confirmation.
 
-Emplacements arrêtés d'après les captures d'XMED : la colonne étoile s'intercale entre la **gouttière d'indicateur** (le ▶ de la ligne courante) et la première colonne de données ; la case **« Épinglés seulement »** se pose à droite du bandeau de regroupement, avant la loupe ; une case **« Épinglé »** figure dans le panneau de détail du bas, sur la rangée `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`.
+Emplacements arrêtés d'après les captures d'XMED : la colonne d'épingle s'intercale entre la **gouttière d'indicateur** (le ▶ de la ligne courante) et la première colonne de données ; la case **« Épinglés seulement »** se pose à droite du bandeau de regroupement, avant la loupe ; une case **« Épinglé »** figure dans le panneau de détail du bas, sur la rangée `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`.
 
 Fidélité des maquettes, à conserver : cadre compact avec **bandeau bleu plein** (`#5e8fc3` → `#3f6fa3`, texte blanc) et icônes d'outils à droite, ligne sélectionnée en **bleu foncé `#2d5f93` texte blanc**, zone vide sous les lignes en `#dce9f5`. Vue détaillée avec chrome de fenêtre Windows, bandeau de regroupement, colonnes `Acteur · Libellé · Début · Dernier contact · Notes · ALD · Début ALD · Fin ALD · … · CIM10`, zone vide grise, barre de défilement horizontale, colonne de boutons à droite (`Ajouter · Supprimer · Ok · Appliquer · Imprimer · Aide · Annuler · Clore épisode` + encart des traitements) et panneau de détail du bas. Sur un épisode en ALD, le rouge touche l'acteur, le libellé, les deux dates, la note et le code CIM10.
 
-Tri : **épinglés en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne étoile n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
+Tri : **épinglés en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne d'épingle n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
 
 ## Les solutions écartées — ne pas les supprimer
 
@@ -75,13 +77,14 @@ Reprise **exacte** du design de la maquette Prévention (`matthieuanex-lagoon.gi
 
 Ne pas y réintroduire de mode sombre ni d'autre famille typographique.
 
-## La grille de la section 03 est manipulable
+## La grille de la section 01 est manipulable
 
 Un composant en fin de fichier la pilote. Contrat DOM à respecter si l'on touche au balisage :
 
 - conteneur `.grille` ; lignes `.grow` portant `data-fav` (`0|1`), `data-lib`, `data-deb` (ISO) ;
 - cellule `.k-fav` — **contenu rendu par le script**, ne rien y écrire en dur ;
-- `.statut` et les entêtes triables `.ghead [data-col="act|lib|deb|dc|cim"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre`.
+- `.statut` et les entêtes triables `.ghead [data-col="act|lib|deb|dc|cim"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre` ;
+- le filtre masque les lignes avec l'attribut `hidden`, qui ne suffit pas seul : `.wf .grow` est en `display:flex` et l'emporte sur la règle `[hidden]` du navigateur. La règle `.wf .grow[hidden] { display: none; }` est indispensable — la retirer rend le filtre inopérant **sans rien casser de visible** (le compteur continue d'annoncer « filtre actif »).
 
 Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, **tri au clic sur l'entête de colonne avec flèche ▲ / ▼ et inversion au second clic** (jamais de contrôle de tri ajouté à côté de la grille — c'est le standard XMED), épinglés en tête quel que soit le tri, filtre « Épinglés seulement », compteur vivant, panneau de détail lié à la ligne sélectionnée, réinitialisation par le lien de la barre de navigation.
 
@@ -102,8 +105,8 @@ Avant tout commit, vérifier qu'aucune donnée patient verbatim n'a été réint
 
 | Sujet | État |
 |-------|------|
-| Épingle binaire, étoile, épinglés en tête, filtre, tri au clic sur l'entête | Arrêtés |
+| Épingle binaire, glyphe d'épingle, épinglés en tête, filtre, tri au clic sur l'entête | Arrêtés |
 | **Épingle partagée au dossier ou propre à chaque praticien** | **Ouvert — point principal.** Recommandation : partagée et signée de son auteur. |
 | Coexistence avec « À suivre » | **Résolue sur le principe**, à valider à l'usage |
-| Entête de la colonne étoile triable ou non | **Ouvert** |
+| Entête de la colonne d'épingle triable ou non | **Ouvert** |
 | Retour éventuel d'une gradation à trois niveaux | **En réserve** — la piste des trois carrés est documentée |
