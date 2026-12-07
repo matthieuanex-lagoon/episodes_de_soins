@@ -6,11 +6,11 @@ Proposition d'ergonomie pour le module **« Episodes et suivis en cours »** d'u
 
 > **Voir d'emblée ce qui doit être priorisé et important.**
 
-La solution retenue est le **favori** : une étoile par ligne, les favoris toujours en tête, une case « Favoris seulement ».
+La solution retenue est l'**épingle** : une étoile par ligne, les épisodes épinglés toujours en tête, une case « Épinglés seulement ».
 
 ## La règle qui prime sur toutes les autres
 
-**Coller aux standards XMED existants.** Le favori a été retenu parce que la fenêtre de sélection des modèles d'examens fait déjà exactement cela — même glyphe, mêmes favoris en tête, même case « Favoris seulement ». Les quatre solutions écartées étaient plus fines mais inventaient un vocabulaire visuel que le logiciel n'a pas.
+**Coller aux standards XMED existants.** L'épingle a été retenue parce que la fenêtre de sélection des modèles d'examens fait déjà exactement cela — même glyphe, mêmes éléments marqués en tête, même case de filtre, même tri au clic sur l'entête. Les quatre solutions écartées étaient plus fines mais inventaient un vocabulaire visuel que le logiciel n'a pas.
 
 Avant de proposer quoi que ce soit, chercher si XMED le fait déjà ailleurs. La cohérence avec l'existant l'emporte sur la finesse du signal.
 
@@ -19,14 +19,22 @@ Avant de proposer quoi que ce soit, chercher si XMED le fait déjà ailleurs. La
 - **Rien n'est attribué par la machine.** Aucune étoile posée sans décision du praticien. Ni déduction depuis le CIM10 / CISP / ALD / « À suivre », ni proposition pré-remplie à valider, **même si une règle paraît logique sur le moment**. Point tranché explicitement après avoir été rediscuté : ne pas le rouvrir sans demande.
 - **Le logiciel n'utilise pas le clic droit.** Aucune solution ne peut reposer sur un menu contextuel.
 - **Le rouge du libellé appartient à l'ALD** (`#C00000`), et le rouge des notes aux notes existantes. Ne pas s'en servir pour autre chose.
-- **La mise en favori est conservée dans l'historique** du dossier : datée, signée, retrait compris.
+- **L'épinglage est conservé dans l'historique** du dossier : daté, signé, retrait compris.
+
+## Vocabulaire — « épinglé », jamais « favori »
+
+Le contrôle vient de la fenêtre des modèles d'examens, mais **l'étiquette ne suit pas**. « Favori » dit une préférence ; appliqué à la liste des maladies de quelqu'un, il tombe mal — et en médecine générale l'écran est régulièrement tourné vers le patient. Objection soulevée par Cedric Pradalet, et retenue.
+
+Donc : **« Favoris » reste le nom dans la fenêtre des modèles d'examens, « Épinglé » est le nom dans un dossier patient.** Ne pas uniformiser les deux. L'étoile, elle, est conservée des deux côtés : ce qu'on réutilise d'XMED est le geste, le rendu et le comportement, pas le mot.
+
+Partout : « Épingler », « Épinglés seulement », « L'épinglage est conservé dans l'historique ».
 
 ## Sémantique — la distinction à ne pas perdre
 
-Le favori n'est **pas** la case « À suivre », et ce n'est pas une redondance :
+L'épingle n'est **pas** la case « À suivre », et ce n'est pas une redondance :
 
 - `À suivre` est une **affirmation clinique sur l'épisode** — cette pathologie appelle une surveillance.
-- Le favori est une **décision de navigation du praticien** — celui-là, je veux le voir en premier.
+- L'épingle est une **décision de navigation du praticien** — celui-là, je veux le voir en premier.
 
 Les deux ne coïncident pas toujours. C'est ce qui justifie un champ distinct, et c'est le point le plus facile à aplatir en résumant.
 
@@ -34,11 +42,11 @@ Les deux ne coïncident pas toujours. C'est ce qui justifie un champ distinct, e
 
 Colonne étoile de 30 px en tête de grille, dans le cadre compact comme dans la vue détaillée. Étoile pleine `#d4951a`, creuse `#b7bbc0`. Clic gauche : bascule, et la ligne rejoint ou quitte le bloc de tête immédiatement — le mouvement est le retour d'information, pas de confirmation.
 
-Emplacements arrêtés d'après les captures d'XMED : la colonne étoile s'intercale entre la **gouttière d'indicateur** (le ▶ de la ligne courante) et la première colonne de données ; la case **« Favoris seulement »** se pose à droite du bandeau de regroupement, avant la loupe ; une case **« Favori »** figure dans le panneau de détail du bas, sur la rangée `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`.
+Emplacements arrêtés d'après les captures d'XMED : la colonne étoile s'intercale entre la **gouttière d'indicateur** (le ▶ de la ligne courante) et la première colonne de données ; la case **« Épinglés seulement »** se pose à droite du bandeau de regroupement, avant la loupe ; une case **« Épinglé »** figure dans le panneau de détail du bas, sur la rangée `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`.
 
 Fidélité des maquettes, à conserver : cadre compact avec **bandeau bleu plein** (`#5e8fc3` → `#3f6fa3`, texte blanc) et icônes d'outils à droite, ligne sélectionnée en **bleu foncé `#2d5f93` texte blanc**, zone vide sous les lignes en `#dce9f5`. Vue détaillée avec chrome de fenêtre Windows, bandeau de regroupement, colonnes `Acteur · Libellé · Début · Dernier contact · Notes · ALD · Début ALD · Fin ALD · … · CIM10`, zone vide grise, barre de défilement horizontale, colonne de boutons à droite (`Ajouter · Supprimer · Ok · Appliquer · Imprimer · Aide · Annuler · Clore épisode` + encart des traitements) et panneau de détail du bas. Sur un épisode en ALD, le rouge touche l'acteur, le libellé, les deux dates, la note et le code CIM10.
 
-Tri : **favoris en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne étoile n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
+Tri : **épinglés en tête toujours**, clé primaire permanente ; le tri choisi sur les autres colonnes s'applique à l'intérieur de chaque bloc. L'entête de la colonne étoile n'est pas une cible de tri (arbitrage ouvert, cf. plus bas).
 
 ## Les solutions écartées — ne pas les supprimer
 
@@ -50,8 +58,8 @@ Tombent avec elles, et ne doivent pas revenir sans demande : la proposition de n
 
 | Fichier | Rôle |
 |---------|------|
-| `index.html` | La maquette publiée, servie par GitHub Pages à la racine. **Ne pas renommer** : l'URL Pages et celle de l'artifact Claude sont liées à ce chemin. |
-| `Proposition-favoris.md` | La même proposition en texte, lisible en diff. |
+| `index.html` | La maquette publiée, servie par GitHub Pages à la racine. La démo manipulable est en section 01, en tête de page. **Ne pas renommer** : l'URL Pages et celle de l'artifact Claude sont liées à ce chemin. |
+| `Proposition-epingles.md` | La même proposition en texte, lisible en diff. |
 | `README.md` | Porte d'entrée du dépôt. |
 
 Les trois se tiennent : une décision changée doit l'être dans les trois.
@@ -63,7 +71,7 @@ Reprise **exacte** du design de la maquette Prévention (`matthieuanex-lagoon.gi
 - Tokens : `--paper #f6f4f0`, `--ink #22201d`, `--ink-soft #5c5751`, `--rule #ddd8d0`, `--card #ffffff`, `--accent #9c3d2a`, `--accent-soft #f3e7e3`.
 - Georgia pour les titres, sans-serif système pour le texte. Page mono-thème, sans mode sombre : choix de série, pas oubli.
 - Structure : `header.top` collant, `.hero` + `.phases` + `.version`, sections numérotées `.sec-num` / `h2`, `blockquote` pour la thèse, `.shots` / `.shot` / `figcaption` pour les maquettes, `.essayez` pour l'interactif, `.hint` en italique, `table.decisions` pour les tableaux.
-- Les maquettes d'IHM utilisent le vocabulaire `.wf`, calqué sur XMED : bandeau bleu `.cadre-tt` du cadre compact, `.ghead` / `.grow`, `.barre-filtre` avec champ de recherche et case « Favoris seulement ».
+- Les maquettes d'IHM utilisent le vocabulaire `.wf`, calqué sur XMED : bandeau bleu `.cadre-tt` du cadre compact, `.ghead` / `.grow`, `.barre-filtre` avec champ de recherche et case « Épinglés seulement ».
 
 Ne pas y réintroduire de mode sombre ni d'autre famille typographique.
 
@@ -75,7 +83,7 @@ Un composant en fin de fichier la pilote. Contrat DOM à respecter si l'on touch
 - cellule `.k-fav` — **contenu rendu par le script**, ne rien y écrire en dur ;
 - `.statut` et les entêtes triables `.ghead [data-col="act|lib|deb|dc|cim"]` dans la même `<figure>` ; la case du filtre est `#lbl-filtre` / `#box-filtre`.
 
-Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, **tri au clic sur l'entête de colonne avec flèche ▲ / ▼ et inversion au second clic** (jamais de contrôle de tri ajouté à côté de la grille — c'est le standard XMED), favoris en tête quel que soit le tri, filtre « Favoris seulement », compteur vivant, panneau de détail lié à la ligne sélectionnée, réinitialisation par le lien de la barre de navigation.
+Comportements implémentés, qui sont autant d'assertions de la proposition : bascule au clic avec déplacement immédiat de la ligne, **tri au clic sur l'entête de colonne avec flèche ▲ / ▼ et inversion au second clic** (jamais de contrôle de tri ajouté à côté de la grille — c'est le standard XMED), épinglés en tête quel que soit le tri, filtre « Épinglés seulement », compteur vivant, panneau de détail lié à la ligne sélectionnée, réinitialisation par le lien de la barre de navigation.
 
 ## Données d'exemple — le dépôt est public
 
@@ -94,8 +102,8 @@ Avant tout commit, vérifier qu'aucune donnée patient verbatim n'a été réint
 
 | Sujet | État |
 |-------|------|
-| Favori binaire, étoile, favoris en tête, filtre | Arrêtés |
-| **Favori partagé au dossier ou propre à chaque praticien** | **Ouvert — point principal.** Recommandation : partagé et signé de son auteur. |
+| Épingle binaire, étoile, épinglés en tête, filtre, tri au clic sur l'entête | Arrêtés |
+| **Épingle partagée au dossier ou propre à chaque praticien** | **Ouvert — point principal.** Recommandation : partagée et signée de son auteur. |
 | Coexistence avec « À suivre » | **Résolue sur le principe**, à valider à l'usage |
 | Entête de la colonne étoile triable ou non | **Ouvert** |
 | Retour éventuel d'une gradation à trois niveaux | **En réserve** — la piste des trois carrés est documentée |

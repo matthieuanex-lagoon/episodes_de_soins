@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Favoris du dossier</title>
+<title>Épisodes épinglés</title>
 <style>
   :root {
     --paper: #f6f4f0;
@@ -212,8 +212,8 @@
 <main>
 
 <div class="hero">
-  <h1>Les favoris en tête du dossier</h1>
-  <p class="lede">Proposition d'ergonomie pour le cadre des épisodes. Une étoile par ligne, les favoris toujours en haut, une case « Favoris seulement ». Tout cela existe déjà dans XMED, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.</p>
+  <h1>Les épisodes épinglés en tête</h1>
+  <p class="lede">Proposition d'ergonomie pour le cadre des épisodes. Une étoile par ligne, les épisodes épinglés toujours en haut, une case « Épinglés seulement ». Tout cela existe déjà dans XMED, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.</p>
   <div class="phases">
     <div class="ph">
       <div class="ph-t">Le constat</div>
@@ -221,7 +221,7 @@
     </div>
     <div class="ph">
       <div class="ph-t">Le principe</div>
-      <div class="ph-c">Favori ou non, rien de plus. <strong>La machine n'attribue rien</strong> : aucune étoile n'est posée sans décision du praticien, et la mise en favori est conservée dans l'historique du dossier.</div>
+      <div class="ph-c">Épinglé ou non, rien de plus. <strong>La machine n'attribue rien</strong> : aucune étoile n'est posée sans décision du praticien, et chaque épinglage est tracé dans l'historique du dossier.</div>
     </div>
     <div class="ph">
       <div class="ph-t">Ce document</div>
@@ -231,14 +231,14 @@
   <div class="version">
     <span class="v-lab">Version</span>
     <span class="v-num">5</span>
-    <span class="v-date">7 décembre 2026 · simplification en favori binaire</span>
+    <span class="v-date">7 décembre 2026 · l'épingle remplace l'échelle à trois niveaux</span>
   </div>
 </div>
 
 <section id="demo">
   <div class="sec-num">01</div>
   <h2>Essayez</h2>
-  <p class="wide">La fenêtre telle qu'elle serait, avec la colonne d'étoiles. Cliquez une étoile : la ligne rejoint le bloc de tête, ou le quitte. <strong>Triez en cliquant un entête de colonne</strong> — un second clic inverse le sens, et les favoris restent en tête dans tous les cas. Cochez « Favoris seulement », sélectionnez une ligne pour voir le panneau du bas suivre. Le reste du document explique pourquoi.</p>
+  <p class="wide">La fenêtre telle qu'elle serait, avec la colonne d'étoiles. Cliquez une étoile : la ligne rejoint le bloc de tête, ou le quitte. <strong>Triez en cliquant un entête de colonne</strong> — un second clic inverse le sens, et les épinglés restent en tête dans tous les cas. Cochez « Épinglés seulement », sélectionnez une ligne pour voir le panneau du bas suivre. Le reste du document explique pourquoi.</p>
   <div class="shots">
     <figure class="shot">
       <figcaption>Vue détaillée — Episodes et suivis en cours</figcaption>
@@ -250,12 +250,12 @@
             <div style="flex:1; min-width:0">
               <div class="bande-group">
                 Glisser/déposer ici des entêtes de colonne pour effectuer des regroupements
-                <label class="ck" id="lbl-filtre" style="margin-left:auto; color:#1b1b1b; cursor:pointer"><span class="box" id="box-filtre"></span> Favoris seulement</label>
+                <label class="ck" id="lbl-filtre" style="margin-left:auto; color:#1b1b1b; cursor:pointer"><span class="box" id="box-filtre"></span> Épinglés seulement</label>
                 <span class="loupe" style="margin-left:14px">⌕</span>
               </div>
               <div style="border:1px solid #cfd3d7; background:#fff">
                 <div class="ghead">
-                  <div class="ind"></div><div class="k-fav" title="Les favoris restent en tête quel que soit le tri">★</div>
+                  <div class="ind"></div><div class="k-fav" title="Les épisodes épinglés restent en tête quel que soit le tri">★</div>
                   <div class="k-act tri" data-col="act" role="columnheader">Acteur</div>
                   <div class="k-lib tri" data-col="lib" role="columnheader">Libellé</div>
                   <div class="k-deb tri" data-col="deb" role="columnheader">Début</div>
@@ -264,7 +264,7 @@
                   <div class="k-fald">Fin ALD</div><div class="k-pts">…</div>
                   <div class="k-cim tri" data-col="cim" role="columnheader">CIM10</div>
                 </div>
-                <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, favoris modifiables">
+                <div class="grille" id="grille-lignes" tabindex="0" role="group" aria-label="Épisodes du dossier, épingles modifiables">
                   <div class="grow" data-fav="1" data-lib="AVC ischémique" data-deb="2025-09-14" data-age="62" data-notes="AVC lacunaire — surveillance"><div class="ind"></div><div class="k-fav"></div><div class="k-act ald">MAN</div><div class="k-lib ald">AVC ischémique</div><div class="k-deb ald">14/09/2025</div><div class="k-dc ald">07/12/2026</div><div class="k-note note">AVC lacunaire — surveillance</div><div class="k-ald"><span class="box">✓</span></div><div class="k-dald">14/09/2025</div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim ald">I63.9</div></div>
                   <div class="grow" data-fav="1" data-lib="Thyroïdectomie" data-deb="2026-06-09" data-age="63" data-notes="substitution — TSH / 6 mois"><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Thyroïdectomie</div><div class="k-deb">09/06/2026</div><div class="k-dc">12/10/2026</div><div class="k-note soft">substitution — TSH / 6 mois</div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">E89.0</div></div>
                   <div class="grow" data-fav="0" data-lib="Anxiété réactionnelle" data-deb="2024-05-27" data-age="61" data-notes=""><div class="ind"></div><div class="k-fav"></div><div class="k-act">MAN</div><div class="k-lib">Anxiété réactionnelle</div><div class="k-deb">27/05/2024</div><div class="k-dc">27/05/2024</div><div class="k-note"></div><div class="k-ald"><span class="box"></span></div><div class="k-dald"></div><div class="k-fald"></div><div class="k-pts"></div><div class="k-cim">F43.0</div></div>
@@ -311,7 +311,7 @@
                   <label class="ck" style="margin-left:40px"><span class="box"></span> Chirurgical</label>
                   <label class="ck" style="margin-left:40px"><span class="box"></span> AT</label>
                   <label class="ck" style="margin-left:24px"><span class="box"></span> MP</label>
-                  <label class="ck" style="margin-left:auto; color:#8a6d1f"><span class="box" id="p-fav">★</span> Favori</label>
+                  <label class="ck" style="margin-left:auto; color:#8a6d1f"><span class="box" id="p-fav">★</span> Épinglé</label>
                 </div>
                 <div class="rangee">
                   <span>Notes :</span>
@@ -335,7 +335,7 @@
           </div>
         </div>
       </div>
-      <p class="hint">Cliquez les étoiles : la ligne rejoint immédiatement le bloc de tête, ou le quitte. Ce mouvement est la meilleure explication de la règle — inutile de l'écrire dans une infobulle. Cochez <em>Favoris seulement</em> pour ne garder que l'essentiel.</p>
+      <p class="hint">Cliquez les étoiles : la ligne rejoint immédiatement le bloc de tête, ou le quitte. Ce mouvement est la meilleure explication de la règle — inutile de l'écrire dans une infobulle. Cochez <em>Épinglés seulement</em> pour ne garder que l'essentiel.</p>
     </figure>
   </div>
 </section>
@@ -404,23 +404,26 @@
     <thead><tr><th>Élément</th><th>Déjà en place dans XMED</th></tr></thead>
     <tbody>
       <tr><td class="k">L'étoile pleine ou creuse</td><td>Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel.</td></tr>
-      <tr><td class="k">Les favoris en tête</td><td>Comportement identique, déjà visible dans la fenêtre des modèles. L'utilisateur n'a rien à apprendre : il l'a déjà vu ailleurs et s'y attend.</td></tr>
-      <tr><td class="k">La case « Favoris seulement »</td><td>Même libellé, même position en haut à droite de la zone de recherche.</td></tr>
+      <tr><td class="k">Les éléments marqués en tête</td><td>Comportement identique, déjà visible dans la fenêtre des modèles. L'utilisateur n'a rien à apprendre : il l'a déjà vu ailleurs et s'y attend.</td></tr>
+      <tr><td class="k">La case de filtre</td><td>Même contrôle, même position en haut à droite de la zone de recherche. Seule l'étiquette change : « Favoris seulement » pour des modèles d'examens, « Épinglés seulement » dans un dossier patient.</td></tr>
       <tr><td class="k">Le geste</td><td>Un clic gauche sur une cellule, rien d'autre. Conforme au fait que le logiciel n'utilise pas le clic droit.</td></tr>
       <tr><td class="k">Le développement</td><td>Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation utilisateur à prévoir.</td></tr>
     </tbody>
   </table>
-  <p class="wide" style="margin-top:22px">Les quatre pistes de la section 05 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, et une convention à faire adopter par l'équipe. <strong>Cohérence avec l'existant contre finesse du signal : le premier l'emporte</strong>, parce qu'il s'adopte sans effort et qu'il ne crée pas de dette d'apprentissage.</p>
+  <h3>Le mot, lui, change — et c'est volontaire</h3>
+  <p class="wide">Le contrôle est repris, pas l'étiquette. « Favori » convient à un modèle d'examens qu'on choisit ; appliqué à la liste des maladies de quelqu'un, il dit une <strong>préférence</strong> — « mon AVC favori ». En médecine générale l'écran est régulièrement tourné vers le patient, et c'est le test qui tranche : <em>épinglé</em> passe, <em>favori</em> ne passe pas.</p>
+  <p class="wide">D'où le choix de garder l'étoile et de changer le mot : <strong>« Favoris » pour des modèles d'examens, « Épinglé » dans un dossier patient</strong>. Ce qu'on réutilise d'XMED est le geste, le rendu et le comportement ; l'étiquette doit s'adapter à ce qu'elle désigne. <em>Épingler</em> est par ailleurs la traduction française courante de l'action — barre des tâches, conversations, messages — et ne dit rien d'autre que ce que fait la fonction : remonter en tête.</p>
+  <p class="wide" style="margin-top:22px">Les quatre pistes de la section 06 demandaient toutes l'inverse : une colonne dessinée en propriétaire, un vocabulaire visuel inédit, et une convention à faire adopter par l'équipe. <strong>Cohérence avec l'existant contre finesse du signal : le premier l'emporte</strong>, parce qu'il s'adopte sans effort et qu'il ne crée pas de dette d'apprentissage.</p>
 </section>
 
 <section id="proposition">
   <div class="sec-num">04</div>
   <h2>La proposition</h2>
-  <p class="wide">Une colonne d'étoiles de 30 px en tête de grille. Clic sur l'étoile : elle bascule. Les lignes en favori remontent en tête, et y restent quel que soit le tri choisi sur les autres colonnes.</p>
+  <p class="wide">Une colonne d'étoiles de 30 px en tête de grille. Clic sur l'étoile : elle bascule. Les lignes épinglées remontent en tête, et y restent quel que soit le tri choisi sur les autres colonnes.</p>
 
   <div class="shots">
     <figure class="shot">
-      <figcaption>Feuille globale — le même dossier, avec les favoris</figcaption>
+      <figcaption>Feuille globale — le même dossier, avec les épingles</figcaption>
       <div class="wf">
         <div class="cadre" style="min-width:560px">
           <div class="cadre-tt2">Episodes et suivis en cours <span class="outils"><span style="color:#ffd04d">▣</span> <span style="color:#cfe0f2">▽</span> <span style="color:#bfe3c0">⊞</span> <span style="color:#cfe0f2">⇅</span> <span style="color:#ffd9a8">▤</span> <span style="color:#cfe0f2">◻</span></span></div>
@@ -442,10 +445,10 @@
 
 
   <h3>Ce que ce modèle abandonne, et pourquoi c'est acceptable</h3>
-  <p class="wide">Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche que j'avais fait à la case <em>À suivre</em>, et il reste vrai. Mais il change de portée, pour trois raisons :</p>
+  <p class="wide">Une épingle ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche que j'avais fait à la case <em>À suivre</em>, et il reste vrai. Mais il change de portée, pour trois raisons :</p>
   <ul class="plain">
-    <li><strong>Le bloc est tenu court par construction.</strong> On met en favori ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate lui-même et l'élague — il n'y a aucune règle à calibrer, aucune dérive à surveiller.</li>
-    <li><strong>Il n'y a plus rien à rattraper.</strong> L'état par défaut — pas de favori — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.</li>
+    <li><strong>Le bloc est tenu court par construction.</strong> On épingle ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate lui-même et l'élague — il n'y a aucune règle à calibrer, aucune dérive à surveiller.</li>
+    <li><strong>Il n'y a plus rien à rattraper.</strong> L'état par défaut — pas d'épingle — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.</li>
     <li><strong>Aucune calibration entre praticiens.</strong> Une étoile est une étoile. Trois niveaux auraient demandé une convention commune, donc une formation et une dérive à surveiller.</li>
   </ul>
 </section>
@@ -457,10 +460,10 @@
   <table class="decisions">
     <thead><tr><th>Règle</th><th>Détail</th></tr></thead>
     <tbody>
-      <tr><td class="k">Favoris en tête, toujours</td><td>Clé de tri primaire permanente, et non une colonne de tri parmi d'autres. Quel que soit l'entête cliqué — libellé, début, dernier contact — le bloc des favoris reste en haut, et le tri choisi s'applique à l'intérieur de chaque bloc.</td></tr>
+      <tr><td class="k">Épinglés en tête, toujours</td><td>Clé de tri primaire permanente, et non une colonne de tri parmi d'autres. Quel que soit l'entête cliqué — libellé, début, dernier contact — le bloc des épinglés reste en haut, et le tri choisi s'applique à l'intérieur de chaque bloc.</td></tr>
       <tr><td class="k">Un clic, pas de confirmation</td><td>L'étoile bascule au clic et la ligne rejoint son bloc immédiatement. Le mouvement est le retour d'information ; rien d'autre n'est nécessaire. Annulable par un second clic.</td></tr>
-      <tr><td class="k">« Favoris seulement »</td><td>Même case que dans la fenêtre des modèles d'examens, au même endroit — en haut à droite de la zone de recherche. Surtout utile sur les dossiers chargés.</td></tr>
-      <tr><td class="k">Conservé dans l'historique</td><td>La mise en favori et son retrait sont datés et signés dans l'historique du dossier : on sait qui a épinglé quoi et quand. Le favori lui-même reste attaché à l'épisode, y compris après clôture.</td></tr>
+      <tr><td class="k">« Épinglés seulement »</td><td>Même case que dans la fenêtre des modèles d'examens, au même endroit — en haut à droite de la zone de recherche. Surtout utile sur les dossiers chargés.</td></tr>
+      <tr><td class="k">Conservé dans l'historique</td><td>Épingler et retirer l'épingle sont datés et signés dans l'historique du dossier : on sait qui a épinglé quoi et quand. L'épingle reste attachée à l'épisode, y compris après clôture.</td></tr>
       <tr><td class="k">Impression</td><td>Une colonne étoile pleine ou vide, lisible sans couleur. Rien à prévoir de particulier : la forme porte déjà l'information en noir et blanc.</td></tr>
     </tbody>
   </table>
@@ -471,7 +474,7 @@
 <section id="ecartees">
   <div class="sec-num">06</div>
   <h2>Les solutions étudiées qui ne convenaient pas</h2>
-  <p class="wide">Archive des quatre représentations explorées avant d'en arriver au favori. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : <strong>elles inventaient un vocabulaire visuel que XMED n'a pas</strong>, et demandaient au praticien une calibration que le favori supprime. Elles sont conservées pour mémoire de l'arbitrage, et parce que l'une d'elles pourrait être reprise si le besoin d'une gradation réapparaissait.</p>
+  <p class="wide">Archive des quatre représentations explorées avant d'en arriver à l'épingle. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : <strong>elles inventaient un vocabulaire visuel que XMED n'a pas</strong>, et demandaient au praticien une calibration que l'épingle supprime. Elles sont conservées pour mémoire de l'arbitrage, et parce que l'une d'elles pourrait être reprise si le besoin d'une gradation réapparaissait.</p>
 
   <div class="shots">
     <figure class="shot">
@@ -530,10 +533,10 @@
   <table class="decisions">
     <thead><tr><th>Sujet</th><th>État</th></tr></thead>
     <tbody>
-      <tr><td class="k">Favori partagé ou personnel</td><td><strong>Le point principal.</strong> Dans la fenêtre des modèles d'examens, le favori est manifestement propre à l'utilisateur. Pour un dossier patient, je recommande l'inverse : <strong>un favori partagé, attaché au dossier et signé de son auteur</strong>. La liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique que vous posez suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si l'on tient le favori pour un pur confort de navigation.</td></tr>
-      <tr><td class="k">Coexistence avec « À suivre »</td><td><strong>Résolue sur le principe</strong>, à valider : « À suivre » dit que la pathologie appelle une surveillance, le favori dit que le praticien veut la voir en premier. Les deux colonnes cohabitent sans se contredire. À vérifier à l'usage qu'elles ne soient pas remplies au hasard l'une pour l'autre.</td></tr>
+      <tr><td class="k">Épingle partagée ou personnelle</td><td><strong>Le point principal.</strong> Dans la fenêtre des modèles d'examens, le favori est manifestement propre à l'utilisateur. Pour un dossier patient, je recommande l'inverse : <strong>une épingle partagée, attachée au dossier et signée de son auteur</strong>. La liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique que vous posez suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si l'on tient l'épingle pour un pur confort de navigation.</td></tr>
+      <tr><td class="k">Coexistence avec « À suivre »</td><td><strong>Résolue sur le principe</strong>, à valider : « À suivre » dit que la pathologie appelle une surveillance, l'épingle dit que le praticien veut la voir en premier. Les deux colonnes cohabitent sans se contredire. À vérifier à l'usage qu'elles ne soient pas remplies au hasard l'une pour l'autre.</td></tr>
       <tr><td class="k">Entête de la colonne étoile</td><td><strong>Ouvert.</strong> Non triable ici, pour tenir la règle « toujours en tête ». Triable dans la fenêtre des modèles. À décider si la symétrie prime sur la règle.</td></tr>
-      <tr><td class="k">Les trois niveaux plus tard</td><td><strong>En réserve.</strong> Si l'usage montre que le bloc de favoris enfle sur les dossiers très lourds, la piste des trois carrés reste documentée et prête à être reprise.</td></tr>
+      <tr><td class="k">Les trois niveaux plus tard</td><td><strong>En réserve.</strong> Si l'usage montre que le bloc des épinglés enfle sur les dossiers très lourds, la piste des trois carrés (section 06) reste documentée et prête à être reprise.</td></tr>
     </tbody>
   </table>
 </section>
@@ -564,7 +567,7 @@
       var cell = row.querySelector('.k-fav');
       if (!cell) { return; }
       cell.innerHTML = '<span class="etoile' + (fav ? ' on' : '') + '">' + (fav ? '★' : '☆') + '</span>';
-      cell.title = fav ? 'Retirer des favoris' : 'Mettre en favori';
+      cell.title = fav ? 'Retirer l\'épingle' : 'Épingler cet épisode';
     }
     function valeur(row, col) {
       if (col === 'lib') { return row.dataset.lib; }
@@ -608,8 +611,8 @@
       if (boxFiltre) { boxFiltre.textContent = filtre ? '✓' : ''; }
       if (statut) {
         var n = lignes.filter(function (r) { return r.dataset.fav === '1'; }).length;
-        statut.innerHTML = '<b>' + n + (n > 1 ? ' favoris' : ' favori') + '</b> sur ' + lignes.length + ' épisodes' +
-          (filtre ? ' · filtre « Favoris seulement » actif' : '');
+        statut.innerHTML = '<b>' + n + (n > 1 ? ' épinglés' : ' épinglé') + '</b> sur ' + lignes.length + ' épisodes' +
+          (filtre ? ' · filtre « Épinglés seulement » actif' : '');
       }
     }
     function basculer(row) {

@@ -1,16 +1,16 @@
-# Favoris du dossier — proposition d'ergonomie
+# Épisodes épinglés — proposition d'ergonomie
 
 Module « Episodes et suivis en cours ». Maquette : `index.html` → https://matthieuanex-lagoon.github.io/episodes_de_soins/
 
 > **Objectif : voir d'emblée ce qui doit être priorisé et important.**
 
-Une étoile par ligne, les favoris toujours en tête, une case « Favoris seulement ». **Tout cela existe déjà dans XMED**, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.
+Une étoile par ligne, les épisodes épinglés toujours en tête, une case « Épinglés seulement ». **Tout cela existe déjà dans XMED**, dans la fenêtre des modèles d'examens : la proposition ne fait que porter un standard maison là où il manque.
 
 ## Principes actés
 
 - **Rien n'est attribué par la machine.** Aucune étoile n'est posée sans décision du praticien.
 - **Le logiciel n'utilise pas le clic droit.** Un clic gauche sur la cellule, rien d'autre.
-- **La mise en favori est conservée dans l'historique** du dossier : datée, signée, y compris son retrait.
+- **L'épinglage est conservé dans l'historique** du dossier : daté, signé, retrait compris.
 
 ## 1. Le problème
 
@@ -22,11 +22,13 @@ La case `À suivre` a déjà servi de contournement, et elle ne suffit pas — p
 
 La fenêtre de sélection des modèles d'examens utilise **déjà** une étoile par ligne, remonte les favoris en tête, et offre une case *Favoris seulement*. Le comportement proposé est exactement celui-là, appliqué aux épisodes.
 
+**Le mot, lui, change — et c'est volontaire.** « Favori » convient à un modèle d'examens qu'on choisit ; appliqué à la liste des maladies de quelqu'un, il dit une *préférence* — « mon AVC favori ». En médecine générale l'écran est régulièrement tourné vers le patient, et c'est le test qui tranche. On garde donc l'étoile et on change l'étiquette : **« Favoris » pour des modèles d'examens, « Épinglé » dans un dossier patient**. Ce qu'on réutilise d'XMED est le geste, le rendu et le comportement.
+
 | Élément | Déjà en place dans XMED |
 |---------|-------------------------|
 | L'étoile pleine ou creuse | Même glyphe, même colonne étroite en tête de grille, même bascule au clic. Aucun nouveau symbole à faire entrer dans le vocabulaire du logiciel. |
-| Les favoris en tête | Comportement identique, déjà visible ailleurs. L'utilisateur n'a rien à apprendre : il s'y attend. |
-| La case « Favoris seulement » | Même libellé, même position en haut à droite de la zone de recherche. |
+| Les éléments marqués en tête | Comportement identique, déjà visible ailleurs. L'utilisateur n'a rien à apprendre : il s'y attend. |
+| La case de filtre | Même contrôle, même position en haut à droite de la zone de recherche. Seule l'étiquette change : « Favoris seulement » là-bas, « Épinglés seulement » ici. |
 | Le geste | Un clic gauche sur une cellule. Conforme au fait que le logiciel n'utilise pas le clic droit. |
 | Le développement | Un contrôle existant à reprendre plutôt qu'un rendu propriétaire à écrire, et aucune formation à prévoir. |
 
@@ -39,15 +41,15 @@ Colonne d'étoiles de 30 px en tête de grille, dans le cadre compact comme dans
 **Emplacements précis, calés sur les fenêtres actuelles :**
 
 - **Colonne étoile** — entre la gouttière d'indicateur (celle qui porte le ▶ de la ligne courante) et la première colonne de données : `Début` dans le cadre compact, `Acteur` dans la vue détaillée. Elle ne déplace rien d'autre.
-- **Case « Favoris seulement »** — à droite du bandeau de regroupement de la vue détaillée, juste avant la loupe. Aucune ligne d'écran supplémentaire n'est consommée.
-- **Case « Favori »** dans le panneau de détail du bas, sur la rangée des cases `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`. C'est le second point de saisie, cohérent avec la façon dont les autres drapeaux de l'épisode se posent déjà. Elle reflète et modifie la même donnée que l'étoile de la grille.
+- **Case « Épinglés seulement »** — à droite du bandeau de regroupement de la vue détaillée, juste avant la loupe. Aucune ligne d'écran supplémentaire n'est consommée.
+- **Case « Épinglé »** dans le panneau de détail du bas, sur la rangée des cases `Immunodépression / Chirurgical / AT / MP`, en vis-à-vis de `Facteur de risque`. C'est le second point de saisie, cohérent avec la façon dont les autres drapeaux de l'épisode se posent déjà. Elle reflète et modifie la même donnée que l'étoile de la grille.
 
 ### Ce que ce modèle abandonne, et pourquoi c'est acceptable
 
-Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche fait à `À suivre`, et il reste vrai — mais il change de portée :
+Une épingle ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'est le reproche fait à `À suivre`, et il reste vrai — mais il change de portée :
 
-- **Le bloc est tenu court par construction.** On met en favori ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate et l'élague : aucune règle à calibrer, aucune dérive à surveiller.
-- **Il n'y a plus rien à rattraper.** L'état par défaut — pas de favori — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.
+- **Le bloc est tenu court par construction.** On épingle ce qu'on veut voir, pas ce qui est grave. S'il grossit, le praticien le constate et l'élague : aucune règle à calibrer, aucune dérive à surveiller.
+- **Il n'y a plus rien à rattraper.** L'état par défaut — pas d'épingle — est parfaitement signifiant. La contrainte « la machine n'attribue rien » ne coûte donc plus rien, alors qu'avec trois niveaux elle laissait des dossiers entiers vides.
 - **Aucune calibration entre praticiens.** Une étoile est une étoile.
 
 ## 4. Tri, filtre, historique
@@ -55,17 +57,17 @@ Un favori ne gradue rien : le bloc de tête n'a pas de hiérarchie interne. C'es
 | Règle | Détail |
 |-------|--------|
 | **Tri au clic sur l'entête** | Comme partout ailleurs dans XMED : un clic sur l'entête trie sur cette colonne, un second inverse le sens, et la flèche ▲ / ▼ marque la colonne active. Aucun contrôle de tri supplémentaire n'est ajouté à la fenêtre. |
-| **Favoris en tête, toujours** | Clé de tri primaire permanente, et non une colonne parmi d'autres. Quel que soit l'entête cliqué, le bloc des favoris reste en haut et le tri choisi s'applique à l'intérieur de chaque bloc. |
+| **Épinglés en tête, toujours** | Clé de tri primaire permanente, et non une colonne parmi d'autres. Quel que soit l'entête cliqué, le bloc des épinglés reste en haut et le tri choisi s'applique à l'intérieur de chaque bloc. |
 | **Un clic, pas de confirmation** | L'étoile bascule, la ligne rejoint son bloc. Annulable par un second clic. |
-| **« Favoris seulement »** | Même case que dans la fenêtre des modèles, au même endroit. |
-| **Conservé dans l'historique** | Mise en favori et retrait datés et signés dans l'historique du dossier. Le favori reste attaché à l'épisode, y compris après clôture. |
+| **« Épinglés seulement »** | Même case que dans la fenêtre des modèles, au même endroit. |
+| **Conservé dans l'historique** | Épinglage et retrait datés et signés dans l'historique du dossier. L'épingle reste attachée à l'épisode, y compris après clôture. |
 | **Impression** | Étoile pleine ou vide : la forme porte l'information sans la couleur, rien de particulier à prévoir. |
 
 Point laissé de côté volontairement : dans la fenêtre des modèles, la colonne étoile porte une flèche de tri et peut être inversée. Ici la règle est « toujours en tête », donc l'entête n'est pas une cible de tri. Si la symétrie exacte est préférée, c'est une ligne à changer.
 
 ## 5. Les solutions étudiées qui ne convenaient pas
 
-Archive des quatre représentations explorées avant d'en arriver au favori. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : **elles inventaient un vocabulaire visuel que XMED n'a pas**, et demandaient une calibration que le favori supprime.
+Archive des quatre représentations explorées avant d'en arriver à l'épingle. Toutes reposaient sur une échelle à trois niveaux — importance haute, moyenne, basse — et toutes partageaient le même défaut de fond : **elles inventaient un vocabulaire visuel que XMED n'a pas**, et demandaient une calibration que l'épingle supprime.
 
 | Piste | Verdict |
 |-------|---------|
@@ -80,10 +82,10 @@ Archive des quatre représentations explorées avant d'en arriver au favori. Tou
 
 | Sujet | État |
 |-------|------|
-| **Favori partagé ou personnel** | **Le point principal.** Dans la fenêtre des modèles, le favori est manifestement propre à l'utilisateur. Pour un dossier patient je recommande l'inverse : **partagé, attaché au dossier, signé de son auteur** — la liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si le favori est tenu pour un pur confort de navigation. |
+| **Épingle partagée ou personnelle** | **Le point principal.** Dans la fenêtre des modèles, le favori est manifestement propre à l'utilisateur. Pour un dossier patient je recommande l'inverse : **partagée, attachée au dossier, signée de son auteur** — la liste des épisodes est un document clinique commun, un remplaçant gagne à voir ce que le médecin traitant a épinglé, et l'exigence d'historique suppose une trace partagée plutôt qu'une préférence privée. L'option personnelle reste défendable si l'épingle est tenue pour un pur confort de navigation. |
 | **Coexistence avec « À suivre »** | **Résolue sur le principe**, à valider à l'usage : affirmation clinique d'un côté, décision de navigation de l'autre. À vérifier qu'elles ne soient pas remplies au hasard l'une pour l'autre. |
 | **Entête de la colonne étoile** | **Ouvert.** Non triable ici pour tenir la règle « toujours en tête » ; triable dans la fenêtre des modèles. À décider si la symétrie prime sur la règle. |
-| **Les trois niveaux plus tard** | **En réserve.** Si le bloc de favoris enfle sur les dossiers très lourds, la piste des trois carrés est documentée et prête à être reprise. |
+| **Les trois niveaux plus tard** | **En réserve.** Si le bloc des épinglés enfle sur les dossiers très lourds, la piste des trois carrés est documentée et prête à être reprise. |
 
 ---
 
